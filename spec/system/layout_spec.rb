@@ -53,7 +53,7 @@ describe '共通レイアウト', type: :system do
       expect(page).to have_css 'h1', text: 'アカウント情報の変更'
       within('header') do
         expect(page).to have_css "a[aria-current='page']", text: 'マイページ'
-        expect(page).to have_no_css "a[aria-current='page']", text: '献立'
+        expect(page).to have_no_css "a[aria-current='page']", text: '献立注文'
       end
     end
   end
@@ -64,7 +64,7 @@ describe '共通レイアウト', type: :system do
 
       within 'header' do
         expect(page).to have_css "a[aria-current='page']", text: 'ログイン'
-        expect(page).to have_no_css "a[aria-current='page']", text: '献立'
+        expect(page).to have_no_css "a[aria-current='page']", text: '献立注文'
         expect(page).to have_no_css "a[aria-current='page']", text: '新規登録'
       end
     end

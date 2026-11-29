@@ -1,12 +1,12 @@
 describe '定期注文の設定', type: :system do
-  it 'マイページから登録し、編集して無効にできること' do
+  it 'ヘッダーから登録し、編集して無効にできること' do
     user = create(:user)
     create(:delivery_area, name: '渋谷区神南', postal_code: '1500041')
     create(:delivery_area, name: '渋谷区道玄坂', postal_code: '1500043')
     sign_in user
 
-    visit mypage_path
-    click_link '定期注文を確認する'
+    visit root_path
+    within('header') { click_link '定期注文' }
     expect(page).to have_content '登録されている定期注文はありません。'
     click_link '定期注文を登録'
 
@@ -27,7 +27,7 @@ describe '定期注文の設定', type: :system do
       click_link '水曜日'
     end
 
-    expect(page).to have_css "a[aria-current='page']", text: 'マイページ'
+    expect(page).to have_css "a[aria-current='page']", text: '定期注文'
     select '和食', from: '弁当タイプ'
     select '渋谷区道玄坂（〒150-0043）', from: '配達エリア'
     uncheck '有効にする'
