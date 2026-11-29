@@ -53,7 +53,7 @@ describe '共通レイアウト', type: :system do
       expect(page).to have_css 'h1', text: 'アカウント情報の変更'
       within('header') do
         expect(page).to have_css "a[aria-current='page']", text: 'マイページ'
-        expect(page).to have_no_css "a[aria-current='page']", text: '献立'
+        expect(page).to have_no_css "a[aria-current='page']", text: '献立注文'
       end
     end
   end
@@ -64,8 +64,22 @@ describe '共通レイアウト', type: :system do
 
       within 'header' do
         expect(page).to have_css "a[aria-current='page']", text: 'ログイン'
-        expect(page).to have_no_css "a[aria-current='page']", text: '献立'
+        expect(page).to have_no_css "a[aria-current='page']", text: '献立注文'
         expect(page).to have_no_css "a[aria-current='page']", text: '新規登録'
+        expect(page).to have_no_link '定期注文'
+      end
+    end
+
+    it 'ログイン中は献立注文の右隣に定期注文が表示され、定期注文の画面ではそれだけが現在地になること' do
+      sign_in create(:user)
+
+      visit subscriptions_path
+
+      within 'header' do
+        expect(all('.header-nav-label').map(&:text)).to eq %w[献立注文 定期注文 マイページ]
+        expect(page).to have_css "a[aria-current='page']", text: '定期注文'
+        expect(page).to have_no_css "a[aria-current='page']", text: '献立注文'
+        expect(page).to have_no_css "a[aria-current='page']", text: 'マイページ'
       end
     end
   end

@@ -85,7 +85,7 @@ class Order < ApplicationRecord
     if !daily_menu.bento.on_sale?
       errors.add(:base, :bento_not_on_sale)
     elsif !daily_menu.before_deadline?(@operated_at)
-      errors.add(:base, :deadline_passed, deadline: Rails.configuration.x.hirudoki.order_deadline)
+      errors.add(:base, :deadline_passed, deadline: Rails.configuration.x.hirudoki.order_deadline_time)
     elsif !daily_menu.within_orderable_days?(@operated_at.to_date)
       errors.add(:base, :too_far_ahead, days: Rails.configuration.x.hirudoki.orderable_days_ahead)
     end
@@ -96,7 +96,7 @@ class Order < ApplicationRecord
     if status_in_database != 'ordered'
       errors.add(:base, :unchangeable_status, status: Order.human_enum_name(:status, status_in_database))
     elsif !daily_menu.before_deadline?(@operated_at)
-      errors.add(:base, :change_deadline_passed, deadline: Rails.configuration.x.hirudoki.order_deadline)
+      errors.add(:base, :change_deadline_passed, deadline: Rails.configuration.x.hirudoki.order_deadline_time)
     end
   end
 
@@ -106,8 +106,10 @@ class Order < ApplicationRecord
     errors.add(:delivery_area, :inactive)
   end
 
+  # NOTE: 定期注文の生成は残数を見ないため（仕様 3-3）、残数を超えた献立の注文もある。仕様 1-3 で生成した注文も
+  #       個数を変更できるため、減らす変更まで止めないよう、新しく注文するときと個数を増やすときだけ確認している
   def quantity_must_be_within_remaining_stock
-    return if quantity.blank? || !quantity_limit.exceeds_remaining_stock?
+    return if quantity.blank? || (persisted? && quantity <= quantity_in_database) || !quantity_limit.exceeds_remaining_stock?
 
     errors.add(:quantity, :exceeds_remaining_stock, remaining_stock: quantity_limit.remaining_stock)
   end

@@ -11,6 +11,10 @@ module OrdersHelper
     Order.statuses.keys.map { [Order.human_enum_name(:status, it), it] }
   end
 
+  def subscription_order_badge(order)
+    tag.span '定期', class: 'badge text-bg-light border' if order.subscription_id?
+  end
+
   def order_status_badge(order)
     label = Order.human_enum_name(:status, order.status)
     case order.status
@@ -34,7 +38,7 @@ module OrdersHelper
     if !order.ordered?
       t('activerecord.errors.models.order.unchangeable_status', status: Order.human_enum_name(:status, order.status))
     elsif !order.daily_menu.before_deadline?(now)
-      t('activerecord.errors.models.order.change_deadline_passed', deadline: Rails.configuration.x.hirudoki.order_deadline)
+      t('activerecord.errors.models.order.change_deadline_passed', deadline: Rails.configuration.x.hirudoki.order_deadline_time)
     end
   end
 
