@@ -9,8 +9,12 @@ describe '管理者のログイン', type: :system do
     fill_in 'パスワード', with: 'password123'
     click_button 'ログイン'
 
-    expect(page).to have_current_path admins_bentos_path
-    expect(page).to have_css 'h1', text: '弁当'
+    expect(page).to have_current_path admins_orders_path
+    expect(page).to have_css 'h1', text: '注文'
+    within 'header' do
+      expect(all('.header-nav-label').map(&:text)).to eq %w[注文 製造・配達 弁当 献立 配達エリア 定期注文 利用者 マイページ]
+      expect(page).to have_link 'ひるどき', href: admins_orders_path
+    end
 
     within('header') { click_link 'マイページ' }
     click_button 'ログアウト'
