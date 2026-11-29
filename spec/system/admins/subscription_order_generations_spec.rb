@@ -3,7 +3,7 @@ describe '定期注文の生成', type: :system do
     travel_to Time.zone.local(2026, 12, 1, 12, 0)
   end
 
-  it '対象日を指定して生成すると、その日の状況の画面に移り、再読み込みしても同じ内容が表示されること' do
+  it '対象日を指定して生成すると、その日の状況の画面に移り、再読み込みや再実行をしても同じ内容が表示されること' do
     create(:daily_menu, served_on: Date.new(2026, 12, 2), bento: create(:bento, name: '彩り野菜弁当', bento_type: :healthy))
     user = create(:user, name: '定期 花子')
     create(:subscription, user:, wday: 3, bento_type: :healthy, quantity: 2)
@@ -15,7 +15,7 @@ describe '定期注文の生成', type: :system do
     fill_in '対象日', with: '2026-12-02'
     click_button '定期注文を生成する'
 
-    expect(page).to have_content '12/2(水) 提供分の定期注文を生成しました（生成 1 件 / スキップ 1 件）。'
+    expect(page).to have_content '12/2(水) 提供分の定期注文を生成しました。今回新しく作った注文は 1 件です。'
     expect(page).to have_current_path admins_subscription_order_generation_path(served_on: '2026-12-02')
     expect(page).to have_css "a[aria-current='page']", text: '定期注文'
 
@@ -34,6 +34,11 @@ describe '定期注文の生成', type: :system do
       expect(page).to have_content '同じ弁当タイプの販売中の献立がない'
     end
     expect(page).to have_no_css "[data-test-id='pending-subscriptions']"
+
+    click_button '定期注文を生成する'
+
+    expect(page).to have_content '今回新しく作った注文は 0 件です（すでに生成済みの 1 件は作り直していません）。'
+    expect(page).to have_css 'h3', text: '生成した注文（1 件）'
 
     sign_in user
     visit mypage_path
@@ -67,7 +72,7 @@ describe '定期注文の生成', type: :system do
     fill_in '対象日', with: '2026-12-05'
     click_button '定期注文を生成する'
 
-    expect(page).to have_content '12/5(土) 提供分の定期注文を生成しました（生成 0 件 / スキップ 0 件）。'
+    expect(page).to have_content '12/5(土) 提供分の定期注文を生成しました。今回新しく作った注文は 0 件です。'
     expect(page).to have_content '土日は配達がないため、定期注文は生成しません。'
   end
 
