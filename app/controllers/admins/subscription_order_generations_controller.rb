@@ -1,7 +1,6 @@
 class Admins::SubscriptionOrderGenerationsController < Admins::ApplicationController
   def show
-    @generation = SubscriptionOrderGeneration.new(served_on: params[:served_on])
-    @generation.served_on ||= Date.current
+    @generation = SubscriptionOrderGeneration.new(served_on: served_on_param)
     @subscription_orders = @generation.subscription_orders
     @skipped_subscriptions = @generation.skipped_subscriptions
     @pending_subscriptions = @generation.pending_subscriptions
