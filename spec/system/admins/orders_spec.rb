@@ -30,6 +30,17 @@ describe '注文の管理', type: :system do
     expect(page).to have_no_content '山田 太郎'
   end
 
+  it '定期注文から生成した注文にだけ「定期」のバッジが表示されること' do
+    daily_menu = create(:daily_menu, served_on: Date.new(2026, 12, 1))
+    subscription_order = create(:order, daily_menu:, subscription: create(:subscription, wday: 2))
+    manual_order = create(:order, daily_menu:)
+
+    visit admins_orders_path
+
+    expect(page).to have_css "[data-test-id='#{dom_id(subscription_order)}'] .badge", text: '定期'
+    expect(page).to have_no_css "[data-test-id='#{dom_id(manual_order)}'] .badge", text: '定期'
+  end
+
   it '注文のステータスを受取済・キャンセル済に変更できること' do
     order = create(:order, daily_menu: create(:daily_menu, served_on: Date.new(2026, 12, 1)))
 
