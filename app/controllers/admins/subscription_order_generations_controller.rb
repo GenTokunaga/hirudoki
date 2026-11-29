@@ -5,7 +5,7 @@ class Admins::SubscriptionOrderGenerationsController < Admins::ApplicationContro
 
   def create
     @generation = SubscriptionOrderGeneration.new(params.expect(subscription_order_generation: [:served_on]))
-    if @generation.run(now: Time.current)
+    if @generation.submit(now: Time.current)
       @generated_orders = Order.where(id: @generation.generated_orders).preload(:user, daily_menu: :bento).order(:id)
     else
       render :new, status: :unprocessable_content

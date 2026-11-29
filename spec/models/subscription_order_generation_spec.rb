@@ -2,9 +2,9 @@ describe SubscriptionOrderGeneration do
   # NOTE: 2026-12-02 は水曜日（wday 3）
   let(:wednesday) { Date.new(2026, 12, 2) }
 
-  def run_generation(served_on:, now: Time.zone.local(2026, 12, 1, 12, 0))
+  def submit_generation(served_on:, now: Time.zone.local(2026, 12, 1, 12, 0))
     generation = described_class.new(served_on:)
-    generation.run(now:)
+    generation.submit(now:)
     generation
   end
 
@@ -12,29 +12,29 @@ describe SubscriptionOrderGeneration do
     it '当日の 9:59 なら生成できること' do
       generation = described_class.new(served_on: wednesday)
 
-      expect(generation.run(now: Time.zone.local(2026, 12, 2, 9, 59))).to be true
+      expect(generation.submit(now: Time.zone.local(2026, 12, 2, 9, 59))).to be true
     end
 
     it '当日の 10:00 ちょうどには生成できないこと' do
       generation = described_class.new(served_on: wednesday)
 
-      expect(generation.run(now: Time.zone.local(2026, 12, 2, 10, 0))).to be false
+      expect(generation.submit(now: Time.zone.local(2026, 12, 2, 10, 0))).to be false
       expect(generation.errors[:served_on]).to include 'が当日の場合、生成できるのは 10:00 までです'
     end
 
     it '過去の日付には生成できないこと' do
       generation = described_class.new(served_on: wednesday)
 
-      expect(generation.run(now: Time.zone.local(2026, 12, 3, 8, 0))).to be false
+      expect(generation.submit(now: Time.zone.local(2026, 12, 3, 8, 0))).to be false
       expect(generation.errors[:served_on]).to include 'に過去の日付は指定できません'
     end
 
     it '14 日先なら生成でき、15 日先は生成できないこと' do
       now = Time.zone.local(2026, 12, 1, 12, 0)
 
-      expect(described_class.new(served_on: Date.new(2026, 12, 15)).run(now:)).to be true
+      expect(described_class.new(served_on: Date.new(2026, 12, 15)).submit(now:)).to be true
       generation = described_class.new(served_on: Date.new(2026, 12, 16))
-      expect(generation.run(now:)).to be false
+      expect(generation.submit(now:)).to be false
       expect(generation.errors[:served_on]).to include 'は 14 日先までにしてください'
     end
 
@@ -43,7 +43,7 @@ describe SubscriptionOrderGeneration do
       create(:daily_menu, served_on: saturday, bento: create(:bento, bento_type: :healthy))
       create(:subscription, wday: 5, bento_type: :healthy)
 
-      generation = run_generation(served_on: saturday)
+      generation = submit_generation(served_on: saturday)
 
       expect(generation).to be_weekend
       expect(generation.generated_orders).to be_empty
@@ -57,7 +57,7 @@ describe SubscriptionOrderGeneration do
       create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :japanese))
       subscription = create(:subscription, wday: 3, bento_type: :healthy, quantity: 2, delivery_address: '東京都渋谷区神南1-1-1')
 
-      generation = run_generation(served_on: wednesday)
+      generation = submit_generation(served_on: wednesday)
 
       order = generation.generated_orders.sole
       expect(order).to have_attributes(
@@ -71,7 +71,7 @@ describe SubscriptionOrderGeneration do
       create(:subscription, wday: 4, bento_type: :healthy)
       create(:subscription, wday: 3, bento_type: :healthy, active: false)
 
-      generation = run_generation(served_on: wednesday)
+      generation = submit_generation(served_on: wednesday)
 
       expect(generation.generated_orders).to be_empty
       expect(generation.skips).to be_empty
@@ -82,7 +82,7 @@ describe SubscriptionOrderGeneration do
       create(:order, daily_menu:, quantity: 2)
       create(:subscription, wday: 3, bento_type: :healthy, quantity: 3)
 
-      generation = run_generation(served_on: wednesday)
+      generation = submit_generation(served_on: wednesday)
 
       expect(generation.generated_orders.size).to eq 1
       expect(daily_menu.reload.remaining_stock).to eq 0
@@ -92,7 +92,7 @@ describe SubscriptionOrderGeneration do
       bento = create(:bento, bento_type: :healthy, price: 700)
       create(:daily_menu, served_on: wednesday, bento:)
       subscription = create(:subscription, wday: 3, bento_type: :healthy, quantity: 2, delivery_address: '東京都渋谷区神南1-1-1')
-      order = run_generation(served_on: wednesday).generated_orders.sole
+      order = submit_generation(served_on: wednesday).generated_orders.sole
 
       subscription.update!(quantity: 1, delivery_address: '東京都渋谷区道玄坂2-2-2', bento_type: :japanese)
       bento.update!(price: 900)
@@ -110,7 +110,7 @@ describe SubscriptionOrderGeneration do
       create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :japanese))
       subscription = create(:subscription, wday: 3, bento_type: :healthy)
 
-      generation = run_generation(served_on: wednesday)
+      generation = submit_generation(served_on: wednesday)
 
       expect(skip_reasons(generation)).to eq [[subscription, :no_daily_menu]]
     end
@@ -119,7 +119,7 @@ describe SubscriptionOrderGeneration do
       create(:daily_menu, served_on: wednesday, bento: create(:bento, :not_on_sale, bento_type: :healthy))
       subscription = create(:subscription, wday: 3, bento_type: :healthy)
 
-      generation = run_generation(served_on: wednesday)
+      generation = submit_generation(served_on: wednesday)
 
       expect(skip_reasons(generation)).to eq [[subscription, :no_daily_menu]]
     end
@@ -130,7 +130,7 @@ describe SubscriptionOrderGeneration do
       subscription = create(:subscription, wday: 3, bento_type: :healthy, delivery_area:)
       delivery_area.update!(active: false)
 
-      generation = run_generation(served_on: wednesday)
+      generation = submit_generation(served_on: wednesday)
 
       expect(skip_reasons(generation)).to eq [[subscription, :inactive_delivery_area]]
     end
@@ -141,7 +141,7 @@ describe SubscriptionOrderGeneration do
       create(:order, user:, daily_menu: create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :japanese)), quantity: 2)
       subscription = create(:subscription, user:, wday: 3, bento_type: :healthy, quantity: 2)
 
-      generation = run_generation(served_on: wednesday)
+      generation = submit_generation(served_on: wednesday)
 
       expect(skip_reasons(generation)).to eq [[subscription, :exceeds_daily_limit]]
     end
@@ -152,7 +152,7 @@ describe SubscriptionOrderGeneration do
       create(:order, user:, daily_menu: create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :japanese)), quantity: 1)
       create(:subscription, user:, wday: 3, bento_type: :healthy, quantity: 2)
 
-      generation = run_generation(served_on: wednesday)
+      generation = submit_generation(served_on: wednesday)
 
       expect(generation.generated_orders.size).to eq 1
     end
@@ -163,7 +163,7 @@ describe SubscriptionOrderGeneration do
       create(:order, :canceled, user:, daily_menu: create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :japanese)), quantity: 3)
       create(:subscription, user:, wday: 3, bento_type: :healthy, quantity: 3)
 
-      generation = run_generation(served_on: wednesday)
+      generation = submit_generation(served_on: wednesday)
 
       expect(generation.generated_orders.size).to eq 1
     end
@@ -171,9 +171,9 @@ describe SubscriptionOrderGeneration do
     it '再実行しても二重に生成せず「すでに生成済み」でスキップすること' do
       create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :healthy))
       subscription = create(:subscription, wday: 3, bento_type: :healthy)
-      run_generation(served_on: wednesday)
+      submit_generation(served_on: wednesday)
 
-      generation = run_generation(served_on: wednesday)
+      generation = submit_generation(served_on: wednesday)
 
       expect(skip_reasons(generation)).to eq [[subscription, :already_generated]]
       expect(Order.count).to eq 1
@@ -182,9 +182,9 @@ describe SubscriptionOrderGeneration do
     it '生成した注文がキャンセルされていても作り直さないこと' do
       create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :healthy))
       subscription = create(:subscription, wday: 3, bento_type: :healthy)
-      run_generation(served_on: wednesday).generated_orders.sole.update!(status: :canceled)
+      submit_generation(served_on: wednesday).generated_orders.sole.update!(status: :canceled)
 
-      generation = run_generation(served_on: wednesday)
+      generation = submit_generation(served_on: wednesday)
 
       expect(skip_reasons(generation)).to eq [[subscription, :already_generated]]
       expect(Order.count).to eq 1
