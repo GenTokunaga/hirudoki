@@ -23,19 +23,38 @@ class SubscriptionOrderGeneration
     served_on.saturday? || served_on.sunday?
   end
 
+  # NOTE: 実行結果は保存していないため、生成後の画面ではその日の今の状況を DB から組み立て直して表示している
+  def subscription_orders
+    orders_served_on.where.not(subscription_id: nil).preload(:user, daily_menu: :bento).order(:id)
+  end
+
+  def skipped_subscriptions
+    ungenerated_subscriptions_with_reason.filter_map { |subscription, reason| Skip.new(subscription:, reason:) if reason }
+  end
+
+  def pending_subscriptions
+    ungenerated_subscriptions_with_reason.filter_map { |subscription, reason| subscription unless reason }
+  end
+
   private
 
+  # NOTE: 同じ日を同時に生成すると、互いの生成済みの注文が見えず二重に作られるため、対象の設定に行ロックを掛けて順番に処理している
   def generate_orders
     @generated_orders = []
     @skips = []
     ActiveRecord::Base.transaction do
-      target_subscriptions.each { generate_order_for(it) }
+      target_subscriptions.lock.each { generate_order_for(it) }
     end
   end
 
-  # NOTE: 同じ日を同時に生成すると、互いの生成済みの注文が見えず二重に作られるため、対象の設定に行ロックを掛けて順番に処理している
   def target_subscriptions
-    Subscription.where(active: true, wday: served_on.wday).lock.preload(:user, :delivery_area).order(:id)
+    Subscription.where(active: true, wday: served_on.wday).preload(:user, :delivery_area).order(:id)
+  end
+
+  def ungenerated_subscriptions_with_reason
+    @ungenerated_subscriptions_with_reason ||=
+      target_subscriptions.reject { generated_subscription_ids.include?(it.id) }
+                          .map { [it, skip_reason(it, daily_menus_by_bento_type[it.bento_type])] }
   end
 
   def generate_order_for(subscription)
