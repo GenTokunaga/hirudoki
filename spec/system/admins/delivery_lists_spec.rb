@@ -41,7 +41,7 @@ describe '製造・配達リスト', type: :system do
   end
 
   it '注文がない提供日は、その旨が表示されること' do
-    visit admins_delivery_list_path(served_on: '2026-12-02')
+    visit admins_delivery_lists_path(served_on: '2026-12-02')
 
     expect(page).to have_content '製造する弁当はありません。'
     expect(page).to have_content '配達する注文はありません。'
