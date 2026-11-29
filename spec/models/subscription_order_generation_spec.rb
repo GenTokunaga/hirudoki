@@ -190,4 +190,34 @@ describe SubscriptionOrderGeneration do
       expect(Order.count).to eq 1
     end
   end
+
+  describe 'その日の状況' do
+    it '生成した注文・生成されない設定・まだ生成していない設定に分けて返すこと' do
+      create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :healthy))
+      generated = create(:subscription, wday: 3, bento_type: :healthy)
+      submit_generation(served_on: wednesday)
+      no_menu = create(:subscription, wday: 3, bento_type: :chinese)
+      pending = create(:subscription, wday: 3, bento_type: :healthy)
+      create(:subscription, wday: 3, bento_type: :healthy, active: false)
+      create(:subscription, wday: 4, bento_type: :healthy)
+
+      generation = described_class.new(served_on: wednesday)
+
+      expect(generation.subscription_orders.map(&:subscription)).to eq [generated]
+      expect(generation.skipped_subscriptions.map { [it.subscription, it.reason] }).to eq [[no_menu, :no_daily_menu]]
+      expect(generation.pending_subscriptions).to eq [pending]
+    end
+
+    it 'キャンセルされた生成済みの注文も、生成した注文に含めること' do
+      create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :healthy))
+      create(:subscription, wday: 3, bento_type: :healthy)
+      submit_generation(served_on: wednesday).generated_orders.sole.update!(status: :canceled)
+
+      generation = described_class.new(served_on: wednesday)
+
+      expect(generation.subscription_orders.map(&:status)).to eq ['canceled']
+      expect(generation.skipped_subscriptions).to be_empty
+      expect(generation.pending_subscriptions).to be_empty
+    end
+  end
 end
