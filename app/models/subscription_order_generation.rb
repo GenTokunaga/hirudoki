@@ -11,9 +11,9 @@ class SubscriptionOrderGeneration
   validates :served_on, presence: true
   validate :served_on_must_be_generatable
 
-  # NOTE: save や Order#submit と同じく成否を返し、コントローラーで分岐できるようにしている。
+  # NOTE: Order#submit と同じく成否を返し、コントローラーで分岐できるようにしている。
   #       結果を返す動詞のメソッドで述語ではないため、? を付ける命名の指摘は外している
-  def run(now:) # rubocop:disable Naming/PredicateMethod
+  def submit(now:) # rubocop:disable Naming/PredicateMethod
     @now = now
     generate_orders if valid?
     errors.empty?
@@ -48,7 +48,6 @@ class SubscriptionOrderGeneration
     end
   end
 
-  # NOTE: 再実行したときに「すでに生成済み」と分かるよう、生成済みかどうかを最初に確かめている
   def skip_reason(subscription, daily_menu)
     if generated_subscription_ids.include?(subscription.id)
       :already_generated
@@ -84,7 +83,7 @@ class SubscriptionOrderGeneration
     if served_on < @now.to_date
       errors.add(:served_on, :past)
     elsif @now >= DailyMenu.order_deadline_on(served_on)
-      errors.add(:served_on, :deadline_passed, deadline: Rails.configuration.x.hirudoki.order_deadline)
+      errors.add(:served_on, :deadline_passed, deadline: Rails.configuration.x.hirudoki.order_deadline_time)
     elsif !DailyMenu.within_orderable_days?(served_on, @now.to_date)
       errors.add(:served_on, :too_far_ahead, days: Rails.configuration.x.hirudoki.orderable_days_ahead)
     end

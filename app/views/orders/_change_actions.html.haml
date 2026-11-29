@@ -11,4 +11,4 @@
       = button_to 'キャンセルする', order_cancellation_path(order),
                   class: 'btn btn-outline-danger', data: { turbo_confirm: 'この注文をキャンセルしますか？' }
     %p.small.text-body-secondary.mb-0
-      締切（提供日当日 #{Rails.configuration.x.hirudoki.order_deadline}）までは、個数の変更やキャンセルができます。
+      締切（提供日当日 #{Rails.configuration.x.hirudoki.order_deadline_time}）までは、個数の変更やキャンセルができます。

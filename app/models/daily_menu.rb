@@ -21,7 +21,7 @@ class DailyMenu < ApplicationRecord
   end
 
   def self.order_deadline_on(served_on)
-    Time.zone.parse("#{served_on} #{Rails.configuration.x.hirudoki.order_deadline}")
+    Time.zone.parse("#{served_on} #{Rails.configuration.x.hirudoki.order_deadline_time}")
   end
 
   def self.within_orderable_days?(served_on, today)

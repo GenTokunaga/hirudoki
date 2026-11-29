@@ -19,7 +19,9 @@
       %tbody
         - @orders.each do |order|
           %tr{ data: { test_id: dom_id(order) } }
-            %td.text-nowrap= link_to "##{order.id}", admins_order_path(order)
+            %td.text-nowrap
+              = link_to "##{order.id}", admins_order_path(order)
+              = subscription_order_badge(order)
             %td.text-nowrap= order.user.name
             %td.text-nowrap= order.daily_menu.bento.name
             %td.text-end.text-nowrap #{order.quantity} 個
