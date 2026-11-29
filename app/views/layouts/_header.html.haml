@@ -19,8 +19,9 @@
             %li.nav-item= nav_link_to '利用者', admins_users_path, icon: 'bi-people'
             %li.nav-item= nav_link_to 'マイページ', admins_mypage_path, icon: 'bi-person-circle'
         - else
-          %li.nav-item= nav_link_to '献立', root_path, icon: 'bi-calendar-week'
+          %li.nav-item= nav_link_to '献立注文', root_path, icon: 'bi-calendar-week'
           - if user_signed_in?
+            %li.nav-item= nav_link_to '定期注文', subscriptions_path, icon: 'bi-arrow-repeat'
             %li.nav-item= nav_link_to 'マイページ', mypage_path, icon: 'bi-person-circle', current: mypage_section?
           - else
             %li.nav-item= nav_link_to 'ログイン', new_user_session_path, icon: 'bi-box-arrow-in-right'
