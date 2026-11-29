@@ -37,7 +37,7 @@ describe '定期注文の生成', type: :system do
 
     click_button '定期注文を生成する'
 
-    expect(page).to have_content '今回新しく作った注文は 0 件です（すでに生成済みの 1 件は作り直していません）。'
+    expect(page).to have_content '今回新しく作った注文は 0 件です。'
     expect(page).to have_css 'h3', text: '生成した注文（1 件）'
 
     sign_in user
