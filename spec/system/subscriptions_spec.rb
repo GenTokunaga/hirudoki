@@ -7,6 +7,7 @@ describe '定期注文の設定', type: :system do
 
     visit root_path
     within('header') { click_link '定期注文' }
+    expect(page).to have_content '曜日ごとに決まった種類のお弁当を配達！通常の注文より50円お得！'
     expect(page).to have_content '登録されている定期注文はありません。'
     click_link '定期注文を登録'
 

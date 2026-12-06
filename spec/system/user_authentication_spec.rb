@@ -40,7 +40,7 @@ describe '利用者の登録・ログイン', type: :system do
       click_button 'ログイン'
 
       expect(page).to have_current_path root_path
-      expect(page).to have_css 'h1', text: '献立'
+      expect(page).to have_css 'h1', text: '注文'
     end
 
     it '管理者としてだけログインしているときは、利用者のログイン画面に移動すること' do

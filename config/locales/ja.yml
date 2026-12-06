@@ -21,6 +21,12 @@ ja:
       # NOTE: 管理者は画面から登録できないため、Devise 標準の「アカウント登録してください」を案内しない文言に変えている
       admin:
         unauthenticated: 管理者としてログインしてください。
+  layouts:
+    header:
+      subscription_balloon: 通常の注文より%{discount}お得！
+  subscriptions:
+    index:
+      description: 曜日ごとに決まった種類のお弁当を配達！通常の注文より%{discount}お得！
   date:
     formats:
       with_wday: '%-m/%-d(%a)'

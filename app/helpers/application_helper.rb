@@ -8,7 +8,7 @@ module ApplicationHelper
   end
 
   def nav_link_to(name, path, icon:, current: false)
-    current ||= current_page?(path) || within_section?(path)
+    current ||= nav_current?(path)
     link_to path, class: ['nav-link', 'header-nav-item', { 'active' => current }],
                   aria: { current: (current ? 'page' : nil) } do
       header_nav_icon_with_label(name, icon:)
@@ -17,6 +17,14 @@ module ApplicationHelper
 
   def header_nav_icon_with_label(name, icon:)
     safe_join([tag.i(class: ['bi', icon], 'aria-hidden': true), tag.span(name, class: 'header-nav-label')])
+  end
+
+  def admin_menu_link_to(name, path, icon:, current: false)
+    current ||= nav_current?(path)
+    link_to path, class: ['nav-link', 'admin-menu-link', { 'active' => current }],
+                  aria: { current: (current ? 'page' : nil) } do
+      safe_join([tag.i(class: ['bi', icon], 'aria-hidden': true), name])
+    end
   end
 
   # NOTE: simple_form の共通メッセージは「下記の項目を確認してください」なので、入力欄に紐づかない
@@ -37,6 +45,10 @@ module ApplicationHelper
   end
 
   private
+
+  def nav_current?(path)
+    current_page?(path) || within_section?(path)
+  end
 
   def within_section?(path)
     path != root_path && (request.path == path || request.path.start_with?("#{path}/"))
