@@ -1,24 +1,43 @@
 %header
-  %nav.navbar.navbar-expand.border-bottom{ class: admin_area? ? 'navbar-dark bg-dark header-admin' : 'bg-white', 'aria-label': 'メインナビゲーション' }
-    .container
-      - if admin_area?
+  - if admin_area?
+    %nav.navbar.navbar-dark.bg-dark.border-bottom.header-admin{ 'aria-label': 'メインナビゲーション' }
+      .container
         = link_to 'ひるどき', admins_orders_path, class: 'navbar-brand fw-bold'
-      - else
+        - if admin_signed_in?
+          %button.navbar-toggler{ type: 'button',
+                                  data: { bs_toggle: 'offcanvas', bs_target: '#admin-menu' },
+                                  aria: { controls: 'admin-menu', label: 'メニュー' } }
+            %span.navbar-toggler-icon
+      - if admin_signed_in?
+        .offcanvas.offcanvas-end.admin-menu#admin-menu{ tabindex: '-1', aria: { labelledby: 'admin-menu-title' } }
+          .offcanvas-header
+            %h2.offcanvas-title.fs-5.fw-bold#admin-menu-title ひるどき
+            %button.btn-close{ type: 'button', data: { bs_dismiss: 'offcanvas' }, aria: { label: 'メニューを閉じる' } }
+          .offcanvas-body.d-flex.flex-column.gap-4
+            %section{ 'aria-labelledby': 'admin-menu-daily' }
+              %h3.admin-menu-heading#admin-menu-daily 業務
+              %ul.nav.flex-column.gap-1
+                %li.nav-item= admin_menu_link_to '注文', admins_orders_path, icon: 'bi-receipt'
+                %li.nav-item= admin_menu_link_to '製造・配達', admins_delivery_lists_path, icon: 'bi-truck'
+            %section{ 'aria-labelledby': 'admin-menu-catalog' }
+              %h3.admin-menu-heading#admin-menu-catalog 販売管理
+              %ul.nav.flex-column.gap-1
+                %li.nav-item= admin_menu_link_to '弁当', admins_bentos_path, icon: 'bi-fork-knife'
+                %li.nav-item= admin_menu_link_to '献立', admins_daily_menus_path, icon: 'bi-calendar-week'
+                %li.nav-item
+                  = admin_menu_link_to '定期注文', new_admins_subscription_order_generation_path,
+                                       icon: 'bi-arrow-repeat', current: subscription_order_generation_section?
+                %li.nav-item= admin_menu_link_to '配達エリア', admins_delivery_areas_path, icon: 'bi-map'
+            %section{ 'aria-labelledby': 'admin-menu-accounts' }
+              %h3.admin-menu-heading#admin-menu-accounts ユーザー管理
+              %ul.nav.flex-column.gap-1
+                %li.nav-item= admin_menu_link_to '利用者', admins_users_path, icon: 'bi-people'
+                %li.nav-item= admin_menu_link_to 'マイページ', admins_mypage_path, icon: 'bi-person-circle'
+  - else
+    %nav.navbar.navbar-expand.border-bottom.bg-white{ 'aria-label': 'メインナビゲーション' }
+      .container
         = link_to 'ひるどき', root_path, class: 'navbar-brand fw-bold'
-      %ul.navbar-nav.header-nav.ms-auto.align-items-center
-        - if admin_area?
-          - if admin_signed_in?
-            %li.nav-item= nav_link_to '注文', admins_orders_path, icon: 'bi-receipt'
-            %li.nav-item= nav_link_to '製造・配達', admins_delivery_lists_path, icon: 'bi-truck'
-            %li.nav-item= nav_link_to '弁当', admins_bentos_path, icon: 'bi-fork-knife'
-            %li.nav-item= nav_link_to '献立', admins_daily_menus_path, icon: 'bi-calendar-week'
-            %li.nav-item= nav_link_to '配達エリア', admins_delivery_areas_path, icon: 'bi-map'
-            %li.nav-item
-              = nav_link_to '定期注文', new_admins_subscription_order_generation_path,
-                            icon: 'bi-arrow-repeat', current: subscription_order_generation_section?
-            %li.nav-item= nav_link_to '利用者', admins_users_path, icon: 'bi-people'
-            %li.nav-item= nav_link_to 'マイページ', admins_mypage_path, icon: 'bi-person-circle'
-        - else
+        %ul.navbar-nav.header-nav.ms-auto.align-items-center
           %li.nav-item= nav_link_to '献立注文', root_path, icon: 'bi-calendar-week'
           - if user_signed_in?
             %li.nav-item.header-nav-subscription

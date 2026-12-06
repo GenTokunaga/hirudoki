@@ -14,13 +14,6 @@ fieldset.required > legend::after {
   vertical-align: middle;
 }
 
-// NOTE: 管理画面はメニューが 6 つあり、スマホ幅ではロゴと同じ行に収まらずマイページ（ログアウトの入口）が画面の外に出るため、
-//       収まらないときだけメニューを次の行に折り返している
-.navbar > .container {
-  flex-wrap: wrap;
-  row-gap: $spacer * .5;
-}
-
 .header-nav {
   --bs-navbar-nav-link-padding-x: 0;
   --bs-nav-link-padding-y: 0;
@@ -51,22 +44,37 @@ fieldset.required > legend::after {
   }
 }
 
-// NOTE: 管理画面はナビの項目が多く、md 未満の幅ではロゴと 1 行に収まらずページが横にはみ出すため、
-//       ロゴの下に 4 列で折り返して並べている。横スクロールにすると、隠れた項目に気づきにくいため選ばなかった
-.header-admin {
-  @include media-breakpoint-down(md) {
-    > .container {
-      flex-wrap: wrap;
-    }
+// NOTE: 管理画面はナビの項目が 8 つあり、ヘッダーに横並びにするとラベルの文字数で間隔がばらついて見えるため、
+//       右から出るメニューに縦 1 列でまとめている
+.admin-menu {
+  --bs-offcanvas-width: 20rem;
+}
 
-    .header-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      justify-items: center;
-      row-gap: .5rem;
-      width: 100%;
-      margin-top: .25rem;
-    }
+.admin-menu-heading {
+  margin-bottom: .5rem;
+  padding-inline: 1rem;
+  color: var(--bs-secondary-color);
+  font-size: .75rem;
+  font-weight: $font-weight-bold;
+}
+
+.admin-menu-link {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem 1rem;
+  border-radius: $border-radius;
+  color: var(--bs-body-color);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+  }
+
+  &.active {
+    background-color: var(--bs-secondary-bg);
+    font-weight: $font-weight-bold;
   }
 }
 

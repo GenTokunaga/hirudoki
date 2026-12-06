@@ -58,6 +58,47 @@ describe '共通レイアウト', type: :system do
     end
   end
 
+  describe '管理画面のハンバーガーメニュー' do
+    # NOTE: 開閉は Bootstrap の JS で動くため本当は :js で押して確かめたいが、Chrome 158 では Capybara の後片付け
+    #       （Storage.clearDataForOrigin に '*' を渡す）が失敗して Selenium のスペックが動かないため、
+    #       ボタンが開く対象とメニューの中身を確かめている
+    it 'メニューのボタンが管理画面のメニューを開く対象にしていて、メニューから移動した先が現在地になること' do
+      sign_in create(:admin), scope: :admin
+
+      visit admins_orders_path
+
+      within 'header' do
+        expect(find_button('メニュー')['aria-controls']).to eq 'admin-menu'
+        within('#admin-menu') { click_link '弁当' }
+      end
+
+      expect(page).to have_css 'h1', text: '弁当'
+      within('#admin-menu') do
+        expect(page).to have_css "a[aria-current='page']", text: '弁当'
+        expect(page).to have_no_css "a[aria-current='page']", text: '注文'
+      end
+    end
+
+    it 'メニューの項目が業務・販売管理・ユーザー管理に分けて並ぶこと' do
+      sign_in create(:admin), scope: :admin
+
+      visit admins_orders_path
+
+      within('#admin-menu') do
+        expect(all('h3').map(&:text)).to eq %w[業務 販売管理 ユーザー管理]
+        within("section[aria-labelledby='admin-menu-daily']") do
+          expect(all('a').map(&:text)).to eq %w[注文 製造・配達]
+        end
+        within("section[aria-labelledby='admin-menu-catalog']") do
+          expect(all('a').map(&:text)).to eq %w[弁当 献立 定期注文 配達エリア]
+        end
+        within("section[aria-labelledby='admin-menu-accounts']") do
+          expect(all('a').map(&:text)).to eq %w[利用者 マイページ]
+        end
+      end
+    end
+  end
+
   describe '定期注文の吹き出し' do
     it '利用者がトップページを開くと、ヘッダーの定期注文のそばに割引の吹き出しが表示されること' do
       sign_in create(:user)

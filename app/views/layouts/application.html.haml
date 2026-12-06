@@ -8,6 +8,12 @@
     %meta{ content: 'yes', name: 'mobile-web-app-capable' }/
     = csrf_meta_tags
     = csp_meta_tag
+    - if admin_area?
+      -#
+        NOTE: Turbo は離れる直前のページをキャッシュして「戻る」で表示するため、メニューを開いたまま移動すると、
+              開いた状態のまま閉じられないメニューが戻ってくる。キャッシュの前にメニューを閉じる JS を書くより単純なので、
+              管理画面ではキャッシュを使わず、戻るたびにページを取り直している
+      %meta{ content: 'no-cache', name: 'turbo-cache-control' }/
     = yield :head
     %link{ href: '/icon.png', rel: 'icon', type: 'image/png' }/
     %link{ href: '/icon.svg', rel: 'icon', type: 'image/svg+xml' }/
