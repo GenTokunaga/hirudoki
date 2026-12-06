@@ -8,17 +8,14 @@ module SubscriptionsHelper
   end
 
   def subscription_delivery_area_options(subscription)
-    saved_area = subscription.persisted? ? DeliveryArea.find_by(id: subscription.delivery_area_id_in_database) : nil
+    saved_area = subscription.saved_delivery_area
     return delivery_area_options if saved_area.nil? || saved_area.active?
 
     [["#{saved_area.name}（#{formatted_postal_code(saved_area.postal_code)}）※無効", saved_area.id], *delivery_area_options]
   end
 
-  def subscription_status_badge(subscription)
-    if subscription.active?
-      tag.span '有効', class: 'badge text-bg-success'
-    else
-      tag.span '無効', class: 'badge text-bg-secondary'
-    end
+  def weekdays_only_note
+    t('subscriptions.notes.weekdays_only',
+      first: I18n.t('date.abbr_day_names')[Subscription::WDAYS.first], last: I18n.t('date.abbr_day_names')[Subscription::WDAYS.last])
   end
 end

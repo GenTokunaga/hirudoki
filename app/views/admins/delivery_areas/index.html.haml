@@ -19,7 +19,7 @@
           %tr{ data: { test_id: dom_id(delivery_area) } }
             %td.text-nowrap= formatted_postal_code(delivery_area.postal_code)
             %td.text-nowrap= delivery_area.name
-            %td.text-nowrap= delivery_area_status_badge(delivery_area)
+            %td.text-nowrap= active_badge(delivery_area.active?)
             %td.text-nowrap.text-end
               = link_to '編集', edit_admins_delivery_area_path(delivery_area), class: 'btn btn-sm btn-outline-secondary'
               = button_to '削除', admins_delivery_area_path(delivery_area),

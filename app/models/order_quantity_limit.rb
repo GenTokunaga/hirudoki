@@ -4,7 +4,7 @@ class OrderQuantityLimit
   end
 
   def remaining_stock
-    [@order.daily_menu.stock_limit - other_orders_of_daily_menu.sum(:quantity), 0].max
+    @order.daily_menu.remaining_stock(ordered_quantity: other_orders_of_daily_menu.sum(:quantity))
   end
 
   def ordered_quantity_on_served_on
@@ -26,7 +26,6 @@ class OrderQuantityLimit
   end
 
   def other_orders_of_user_on_served_on
-    @order.user.orders.not_canceled.where.not(id: @order.id)
-          .joins(:daily_menu).where(daily_menus: { served_on: @order.daily_menu.served_on })
+    @order.user.orders.not_canceled.where.not(id: @order.id).served_in(@order.daily_menu.served_on)
   end
 end

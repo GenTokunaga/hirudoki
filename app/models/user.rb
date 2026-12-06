@@ -1,11 +1,11 @@
 class User < ApplicationRecord
+  PHONE_NUMBER_FORMAT = /\A(?:\d{10,11}|\d{2,4}-\d{2,4}-\d{3,4})\z/
+
   devise :database_authenticatable, :registerable, :rememberable, :validatable
 
   # NOTE: 退会は仕様対象外。誤って削除して注文履歴や請求が失われないよう、関連があれば削除できなくしている
   has_many :orders, dependent: :restrict_with_error
   has_many :subscriptions, dependent: :restrict_with_error
-
-  PHONE_NUMBER_FORMAT = /\A(?:\d{10,11}|\d{2,4}-\d{2,4}-\d{3,4})\z/
 
   validates :name, presence: true, length: { maximum: 50 }
   validates :phone_number, presence: true, format: { with: PHONE_NUMBER_FORMAT, allow_blank: true }
@@ -15,7 +15,7 @@ class User < ApplicationRecord
   end
 
   def orders_served_in(month)
-    orders.joins(:daily_menu).where(daily_menus: { served_on: month.all_month })
+    orders.served_in(month.all_month)
   end
 
   def build_order(daily_menu:)

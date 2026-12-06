@@ -3,7 +3,7 @@ class SubscriptionsController < ApplicationController
   before_action :set_subscription, only: %i[edit update]
 
   def index
-    @subscriptions = current_user.subscriptions.ordered.preload(:delivery_area)
+    @subscriptions = current_user.subscriptions.sorted.preload(:delivery_area)
   end
 
   def new

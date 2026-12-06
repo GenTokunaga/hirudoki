@@ -18,7 +18,7 @@
           - @order.errors[:base].each do |message|
             .alert.alert-danger{ role: 'alert' }= message
           = f.input :quantity, collection: quantity_options, include_blank: '選択してください', required: true,
-                               hint: "1人1日あたり、同じ提供日の注文と合わせて#{Order::DAILY_QUANTITY_LIMIT}個までです。"
+                               hint: daily_quantity_limit_hint
           .d-flex.flex-wrap.gap-2
             = f.button :submit, '変更する', class: 'btn-primary', data: { turbo_submits_with: '変更中…' }
             = link_to '戻る', order_path(@order), class: 'btn btn-outline-secondary'

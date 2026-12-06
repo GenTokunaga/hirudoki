@@ -2,7 +2,7 @@ class Admins::DailyMenusController < Admins::ApplicationController
   before_action :set_daily_menu, only: %i[edit update destroy]
 
   def index
-    @month = DailyMenu.parse_month(params[:month], fallback: Date.current)
+    @month = MonthParam.parse(params[:month], fallback: Date.current)
     @daily_menus_by_served_on_and_type = DailyMenu.served_in(@month.all_month).order(:id).preload(:bento, :orders)
                                                   .index_by { [it.served_on, it.bento.bento_type] }
   end
@@ -51,7 +51,7 @@ class Admins::DailyMenusController < Admins::ApplicationController
   end
 
   def month_param(daily_menu)
-    daily_menu.served_on.strftime('%Y-%m')
+    MonthParam.format(daily_menu.served_on)
   end
 
   def menu_label(daily_menu)

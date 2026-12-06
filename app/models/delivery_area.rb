@@ -10,5 +10,6 @@ class DeliveryArea < ApplicationRecord
                           uniqueness: true
   validates :active, inclusion: { in: [true, false] }
 
-  scope :ordered, -> { order(:postal_code) }
+  scope :active, -> { where(active: true) }
+  scope :sorted, -> { order(:postal_code) }
 end

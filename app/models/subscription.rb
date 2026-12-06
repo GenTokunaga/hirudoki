@@ -14,9 +14,10 @@ class Subscription < ApplicationRecord
   validates :quantity, numericality: { only_integer: true, in: Order::QUANTITY_RANGE }
   validates :delivery_address, presence: true, length: { maximum: 255 }
   validates :active, inclusion: { in: [true, false] }
-  validate :delivery_area_must_be_active, if: :will_save_change_to_delivery_area_id?
+  validates :delivery_area, active: true, if: :will_save_change_to_delivery_area_id?
 
-  scope :ordered, -> { order(:wday) }
+  scope :active, -> { where(active: true) }
+  scope :sorted, -> { order(:wday) }
 
   def build_order(daily_menu:)
     order = user.orders.build(daily_menu:, subscription: self, quantity:, delivery_area:, delivery_address:,
@@ -26,11 +27,7 @@ class Subscription < ApplicationRecord
     order
   end
 
-  private
-
-  def delivery_area_must_be_active
-    return if delivery_area.nil? || delivery_area.active?
-
-    errors.add(:delivery_area, :inactive)
+  def saved_delivery_area
+    DeliveryArea.find_by(id: delivery_area_id_in_database) if persisted?
   end
 end

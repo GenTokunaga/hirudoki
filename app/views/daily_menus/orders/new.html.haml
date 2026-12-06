@@ -25,11 +25,11 @@
             NOTE: simple_formはpresenceの検証から必須かを判断する。個数は範囲の検証だけ、配達エリアはbelongs_toの
                   関連の検証で、どちらも必須と判定されないためrequiredを明示している
           = f.input :quantity, collection: quantity_options, include_blank: '選択してください', required: true,
-                               hint: "1人1日あたり、同じ提供日の注文と合わせて#{Order::DAILY_QUANTITY_LIMIT}個までです。"
+                               hint: daily_quantity_limit_hint
           = f.association :delivery_area, collection: delivery_area_options, include_blank: '選択してください', required: true
           = f.input :delivery_address, input_html: { autocomplete: 'street-address' }
           %p.small.text-body-secondary
-            お支払いは請求書払いです。締切（提供日当日#{DailyMenu::ORDER_DEADLINE_TIME}）までは、個数の変更やキャンセルができます。
+            お支払いは請求書払いです。#{change_deadline_note}
           .d-flex.flex-wrap.gap-2
             = f.button :submit, '注文する', class: 'btn-primary', data: { turbo_submits_with: '注文中…' }
             = link_to '献立に戻る', root_path, class: 'btn btn-outline-secondary'

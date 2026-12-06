@@ -7,6 +7,14 @@ module ApplicationHelper
     end
   end
 
+  def active_badge(active, active_label: '有効', inactive_label: '無効')
+    if active
+      tag.span active_label, class: 'badge text-bg-success'
+    else
+      tag.span inactive_label, class: 'badge text-bg-secondary'
+    end
+  end
+
   def nav_link_to(name, path, icon:, current: false)
     current ||= nav_current?(path)
     link_to path, class: ['nav-link', 'header-nav-item', { 'active' => current }],

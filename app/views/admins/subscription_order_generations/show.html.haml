@@ -7,7 +7,7 @@
   %h2.h5.mb-0 #{I18n.l(@generation.served_on, format: :with_wday)}提供分の状況
   = link_to 'この日の注文一覧を見る', admins_orders_path(served_on: @generation.served_on), class: 'btn btn-sm btn-outline-secondary'
 - if @generation.weekend?
-  %p.text-body-secondary{ data: { test_id: 'generation-weekend' } } 定期注文は平日（月〜金）のみです。
+  %p.text-body-secondary{ data: { test_id: 'generation-weekend' } }= weekdays_only_note
 - else
   %section.mb-4
     %h3.h6 生成した注文（#{@subscription_orders.size}件）
@@ -48,7 +48,7 @@
             - @skipped_subscriptions.each do |skip|
               %tr{ data: { test_id: dom_id(skip.subscription) } }
                 %td.text-nowrap= skip.subscription.user.name
-                %td= t("subscription_order_generation.skip_reasons.#{skip.reason}")
+                %td= t("subscription_order_generation.skip_reasons.#{skip.reason}", limit: Order::DAILY_QUANTITY_LIMIT)
   - if @pending_subscriptions.any?
     %section
       %h3.h6 まだ生成していない設定（#{@pending_subscriptions.size}件）
@@ -56,4 +56,4 @@
       %ul.list-group{ data: { test_id: 'pending-subscriptions' } }
         - @pending_subscriptions.each do |subscription|
           %li.list-group-item{ data: { test_id: dom_id(subscription) } }
-            #{subscription.user.name}（#{Subscription.human_enum_name(:bento_type, subscription.bento_type)} #{subscription.quantity}個）
+            #{subscription.user.name}（#{Bento.human_enum_name(:bento_type, subscription.bento_type)} #{subscription.quantity}個）

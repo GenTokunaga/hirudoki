@@ -28,7 +28,7 @@ class Orders::ReviewsController < ApplicationController
   end
 
   def redirect_to_order_with_reason
-    reason = @order.received? ? 'この注文には、すでに評価を投稿しています。' : '評価は、受取済みの注文にだけ投稿できます。'
-    redirect_to order_path(@order), alert: reason
+    reason_key = @order.received? ? 'orders.reviews.already_reviewed' : 'activerecord.errors.models.review.order_not_received'
+    redirect_to order_path(@order), alert: "#{t(reason_key)}。"
   end
 end

@@ -4,7 +4,7 @@ module OrdersHelper
   end
 
   def delivery_area_options
-    DeliveryArea.where(active: true).ordered.map { ["#{it.name}（#{formatted_postal_code(it.postal_code)}）", it.id] }
+    DeliveryArea.active.sorted.map { ["#{it.name}（#{formatted_postal_code(it.postal_code)}）", it.id] }
   end
 
   def order_status_options
@@ -17,10 +17,12 @@ module OrdersHelper
 
   def order_status_badge(order)
     label = Order.human_enum_name(:status, order.status)
-    case order.status
-    when 'ordered' then tag.span label, class: 'badge text-bg-primary'
-    when 'received' then tag.span label, class: 'badge text-bg-success'
-    else tag.span label, class: 'badge text-bg-secondary'
+    if order.ordered?
+      tag.span label, class: 'badge text-bg-primary'
+    elsif order.received?
+      tag.span label, class: 'badge text-bg-success'
+    else
+      tag.span label, class: 'badge text-bg-secondary'
     end
   end
 
@@ -42,8 +44,12 @@ module OrdersHelper
     end
   end
 
-  def rating_options
-    5.downto(1).map { ["#{'★' * it}#{'☆' * (5 - it)}（#{it}）", it] }
+  def daily_quantity_limit_hint
+    t('orders.hints.daily_quantity_limit', limit: Order::DAILY_QUANTITY_LIMIT)
+  end
+
+  def change_deadline_note
+    t('orders.notes.change_deadline', deadline: DailyMenu::ORDER_DEADLINE_TIME)
   end
 
   private

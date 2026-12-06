@@ -51,13 +51,14 @@ SimpleForm.setup do |config| # rubocop:disable Metrics/BlockLength
   # vertical forms
   #
   # vertical default_wrapper
+  # NOTE: 文字数と数値の上限をモデルの検証と入力欄の両方に書くと食い違うため、検証からmaxlength・min・maxを出している
   config.wrappers :vertical_form, class: 'mb-3' do |b|
     b.use :html5
     b.use :placeholder
-    b.optional :maxlength
+    b.use :maxlength
     b.optional :minlength
     b.optional :pattern
-    b.optional :min_max
+    b.use :min_max
     b.optional :readonly
     b.use :label, class: 'form-label'
     b.use :input, class: 'form-control', error_class: 'is-invalid'

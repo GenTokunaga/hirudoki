@@ -1,5 +1,4 @@
 class DailyMenu < ApplicationRecord
-  MONTH_FORMAT = /\A(\d{4})-(0[1-9]|1[0-2])\z/
   ORDER_DEADLINE_TIME = '10:00'.freeze
   ORDERABLE_DAYS_AHEAD = 14
 
@@ -15,18 +14,16 @@ class DailyMenu < ApplicationRecord
   end
 
   scope :served_in, ->(dates) { where(served_on: dates) }
-  scope :ordered, -> { joins(:bento).order(:served_on, 'bentos.position', :id) }
+  scope :sorted, -> { joins(:bento).order(:served_on, 'bentos.position', :id) }
   scope :on_sale, -> { joins(:bento).where(bentos: { on_sale: true }) }
-
-  def self.parse_month(text, fallback:)
-    year, month = text.to_s.match(MONTH_FORMAT)&.captures
-    return fallback.beginning_of_month if year.nil?
-
-    Date.new(year.to_i, month.to_i)
-  end
 
   def self.order_deadline_on(served_on)
     Time.zone.parse("#{served_on} #{ORDER_DEADLINE_TIME}")
+  end
+
+  # NOTE: 仕様の「10:00を過ぎたら利用者は変更できない」に合わせ、10:00ちょうどを締切後としている（docs/decisions.md参照）
+  def self.before_deadline_on?(served_on, time)
+    time < order_deadline_on(served_on)
   end
 
   def self.within_orderable_days?(served_on, today)
@@ -37,13 +34,12 @@ class DailyMenu < ApplicationRecord
     orders.reject(&:canceled?).sum(&:quantity)
   end
 
-  def remaining_stock
+  def remaining_stock(ordered_quantity: self.ordered_quantity)
     [stock_limit - ordered_quantity, 0].max
   end
 
-  # NOTE: 仕様の「10:00を過ぎたら利用者は変更できない」に合わせ、10:00ちょうどを締切後としている（docs/decisions.md参照）
   def before_deadline?(time)
-    time < order_deadline
+    self.class.before_deadline_on?(served_on, time)
   end
 
   def within_orderable_days?(date)

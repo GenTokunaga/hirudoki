@@ -4,13 +4,11 @@ ja:
       default_message: 入力内容に誤りがあります。下記の項目を確認してください。
   enums:
     bento:
-      bento_type: &bento_types
+      bento_type:
         japanese: 和食
         western: 洋食
         chinese: 中華
         healthy: ヘルシー
-    subscription:
-      bento_type: *bento_types
     order:
       status:
         ordered: 注文済
@@ -24,7 +22,16 @@ ja:
   layouts:
     header:
       subscription_balloon: 通常の注文より%{discount}お得！
+  orders:
+    reviews:
+      already_reviewed: この注文には、すでに評価を投稿しています
+    hints:
+      daily_quantity_limit: 1人1日あたり、同じ提供日の注文と合わせて%{limit}個までです。
+    notes:
+      change_deadline: 締切（提供日当日%{deadline}）までは、個数の変更やキャンセルができます。
   subscriptions:
+    notes:
+      weekdays_only: 定期注文は平日（%{first}〜%{last}）のみです。
     index:
       description: 曜日ごとに決まった種類のお弁当を配達します。通常の注文より、お弁当1個あたり%{discount}引きになります。
   date:
@@ -36,7 +43,11 @@ ja:
       already_generated: すでに生成済み（キャンセル済みを含む）
       no_daily_menu: 同じ弁当タイプの販売中の献立がない
       inactive_delivery_area: 配達エリアが無効
-      exceeds_daily_limit: 同じ提供日の注文と合わせて1日3個を超える
+      exceeds_daily_limit: 同じ提供日の注文と合わせて1日%{limit}個を超える
+  errors:
+    attributes:
+      delivery_area:
+        inactive: は現在配達を受け付けていません
   activemodel:
     errors:
       models:
@@ -55,7 +66,7 @@ ja:
         bento:
           attributes:
             image:
-              invalid_content_type: はJPEG・PNG・WebPのいずれかにしてください
+              invalid_content_type: は%{formats}のいずれかにしてください
               too_large: は%{size}以下にしてください
         daily_menu:
           attributes:
@@ -73,8 +84,6 @@ ja:
           attributes:
             wday:
               taken: の定期注文設定はすでに登録されています。登録済みの設定を編集してください
-            delivery_area:
-              inactive: は現在配達を受け付けていません
         order:
           bento_not_on_sale: この弁当は現在販売していないため注文できません
           deadline_passed: 注文の締切（提供日当日%{deadline}）を過ぎているため注文できません
@@ -84,8 +93,6 @@ ja:
           restoration_exceeds_remaining_stock: キャンセル済から戻すと残数を超えるため変更できません（この注文%{quantity}個、残り%{remaining_stock}個）
           restoration_exceeds_daily_limit: キャンセル済から戻すと、この利用者の同じ提供日の注文が%{limit}個を超えるため変更できません（この注文%{quantity}個、注文済み%{ordered_quantity}個）
           attributes:
-            delivery_area:
-              inactive: は現在配達を受け付けていません
             quantity:
               exceeds_remaining_stock: は残り%{remaining_stock}個以下にしてください
               exceeds_daily_limit: は、同じ提供日の注文と合わせて%{limit}個までです（注文済み%{ordered_quantity}個）

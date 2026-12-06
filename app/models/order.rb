@@ -1,5 +1,4 @@
-# NOTE: 注文処理なので処理が多く100行を超えているが、モデル分割は正当に行えていると判断しrubocop警告外とする
-class Order < ApplicationRecord # rubocop:disable Metrics/ClassLength
+class Order < ApplicationRecord
   QUANTITY_RANGE = (1..3)
   DAILY_QUANTITY_LIMIT = 3
 
@@ -22,7 +21,7 @@ class Order < ApplicationRecord # rubocop:disable Metrics/ClassLength
 
   with_options on: :submission do
     validate :daily_menu_must_be_orderable
-    validate :delivery_area_must_be_active
+    validates :delivery_area, active: true
   end
 
   with_options on: %i[quantity_change cancellation] do
@@ -39,6 +38,7 @@ class Order < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   scope :not_canceled, -> { where.not(status: :canceled) }
+  scope :served_in, ->(dates) { joins(:daily_menu).merge(DailyMenu.served_in(dates)) }
   scope :recent, -> { order(created_at: :desc, id: :desc) }
 
   def price
@@ -96,17 +96,11 @@ class Order < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   def must_be_changeable
-    if status_in_database != 'ordered'
+    if status_in_database != Order.statuses[:ordered]
       errors.add(:base, :unchangeable_status, status: Order.human_enum_name(:status, status_in_database))
     elsif !daily_menu.before_deadline?(@operated_at)
       errors.add(:base, :change_deadline_passed, deadline: DailyMenu::ORDER_DEADLINE_TIME)
     end
-  end
-
-  def delivery_area_must_be_active
-    return if delivery_area.nil? || delivery_area.active?
-
-    errors.add(:delivery_area, :inactive)
   end
 
   def quantity_must_be_within_remaining_stock
@@ -122,7 +116,7 @@ class Order < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   def restored_from_cancellation?
-    status_in_database == 'canceled' && !canceled?
+    status_in_database == Order.statuses[:canceled] && !canceled?
   end
 
   def restored_quantity_must_be_within_limits

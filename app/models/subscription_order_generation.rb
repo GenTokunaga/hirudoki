@@ -48,7 +48,7 @@ class SubscriptionOrderGeneration
   end
 
   def target_subscriptions
-    Subscription.where(active: true, wday: served_on.wday).preload(:user, :delivery_area).order(:id)
+    Subscription.active.where(wday: served_on.wday).preload(:user, :delivery_area).order(:id)
   end
 
   def ungenerated_subscriptions_with_reason
@@ -80,7 +80,7 @@ class SubscriptionOrderGeneration
   end
 
   def daily_menus_by_bento_type
-    @daily_menus_by_bento_type ||= DailyMenu.on_sale.where(served_on:).preload(:bento).index_by { it.bento.bento_type }
+    @daily_menus_by_bento_type ||= DailyMenu.on_sale.served_in(served_on).preload(:bento).index_by { it.bento.bento_type }
   end
 
   def generated_subscription_ids
@@ -92,7 +92,7 @@ class SubscriptionOrderGeneration
   end
 
   def orders_served_on
-    Order.joins(:daily_menu).where(daily_menus: { served_on: })
+    Order.served_in(served_on)
   end
 
   def served_on_must_be_generatable
@@ -100,7 +100,7 @@ class SubscriptionOrderGeneration
 
     if served_on < @now.to_date
       errors.add(:served_on, :past)
-    elsif @now >= DailyMenu.order_deadline_on(served_on)
+    elsif !DailyMenu.before_deadline_on?(served_on, @now)
       errors.add(:served_on, :deadline_passed, deadline: DailyMenu::ORDER_DEADLINE_TIME)
     elsif !DailyMenu.within_orderable_days?(served_on, @now.to_date)
       errors.add(:served_on, :too_far_ahead, days: DailyMenu::ORDERABLE_DAYS_AHEAD)
