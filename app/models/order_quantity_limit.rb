@@ -21,7 +21,6 @@ class OrderQuantityLimit
 
   private
 
-  # NOTE: 個数変更では変更前の自分の個数を戻してから判定するため、自分の注文を除いて数えている
   def other_orders_of_daily_menu
     @order.daily_menu.orders.not_canceled.where.not(id: @order.id)
   end

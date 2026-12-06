@@ -17,7 +17,6 @@
           = f.error_notification if field_errors?(@order)
           - @order.errors[:base].each do |message|
             .alert.alert-danger{ role: 'alert' }= message
-          -# NOTE: simple_formはpresenceの検証から必須かを判断し、個数は範囲の検証だけのためrequiredを明示している
           = f.input :quantity, collection: quantity_options, include_blank: '選択してください', required: true,
                                hint: "1人1日あたり、同じ提供日の注文と合わせて#{Order::DAILY_QUANTITY_LIMIT}個までです。"
           .d-flex.flex-wrap.gap-2

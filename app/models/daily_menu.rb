@@ -9,7 +9,10 @@ class DailyMenu < ApplicationRecord
   validates :served_on, presence: true
   validates :stock_limit, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 1_000 }
   validate :bento_type_must_be_unique_on_served_on
-  validate :served_on_and_bento_must_not_change_after_ordered, on: :update
+
+  with_options on: :update do
+    validate :served_on_and_bento_must_not_change_after_ordered
+  end
 
   scope :served_in, ->(dates) { where(served_on: dates) }
   scope :ordered, -> { joins(:bento).order(:served_on, 'bentos.position', :id) }
@@ -58,7 +61,7 @@ class DailyMenu < ApplicationRecord
   private
 
   # NOTE: 弁当タイプは弁当テーブルにしかないためDBの一意制約にできず、アプリ側で確認している（docs/decisions.md参照）。
-  #       同時に登録されると重複しうるが、献立を登録するのは管理者だけなので許容している
+  #       同時に登録されると重複しうるが、献立を登録するのは管理者だけなので許容
   def bento_type_must_be_unique_on_served_on
     return if served_on.blank? || bento.blank?
 

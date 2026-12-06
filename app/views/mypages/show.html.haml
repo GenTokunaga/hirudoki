@@ -21,7 +21,6 @@
       まだ注文はありません。
       = link_to '献立から注文する', root_path
   - else
-    -# NOTE: スマホ幅で表にすると横にはみ出してステータスが見えなくなるため、どの幅でも折り返せるリストにしている
     %ul.list-group
       - @orders.each do |order|
         %li.list-group-item{ data: { test_id: dom_id(order) } }

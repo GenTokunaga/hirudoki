@@ -6,7 +6,6 @@ local:
   service: Disk
   root: <%= Rails.root.join("storage") %>
 
-# 本番用。HerokuのBucketeerアドオンが設定する環境変数から接続情報を読む。
 amazon:
   service: S3
   access_key_id: <%= ENV["BUCKETEER_AWS_ACCESS_KEY_ID"] %>

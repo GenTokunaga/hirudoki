@@ -27,19 +27,15 @@ module ApplicationHelper
     end
   end
 
-  # NOTE: simple_formの共通メッセージは「下記の項目を確認してください」なので、入力欄に紐づかない
-  #       baseのエラー（締切後など）だけのときは出さない
+  # NOTE: simple_formのエラーを入力欄にエラーがある時だけ出すための判定。baseエラー(締切後注文など)のみの時は出さない
   def field_errors?(record)
     (record.errors.attribute_names - [:base]).any?
   end
 
-  # NOTE: 注文の詳細やアカウント情報の変更は、ネストを避けたりDeviseのURLを使ったりしているため
-  #       URLがマイページの下にない（docs/decisions.md参照）。画面上はマイページから開くので、ナビではマイページの中として現在地を表示している
   def mypage_section?
     controller_path.match?(%r{\A(mypages|orders|users/registrations)(/|\z)})
   end
 
-  # NOTE: 生成の実行結果はPOSTのURL（/newが付かない）で表示するため、パスの前方一致では現在地にならない
   def subscription_order_generation_section?
     controller_path == 'admins/subscription_order_generations'
   end

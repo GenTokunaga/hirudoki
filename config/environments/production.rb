@@ -21,7 +21,7 @@ Rails.application.configure do
   # Enable serving of images, stylesheets, and JavaScripts from an asset server.
   # config.asset_host = "http://assets.example.com"
 
-  # HerokuはファイルがDyno再起動で消えるため、画像はBucketeer（Amazon S3）に保存する。
+  # NOTE: HerokuはファイルがDyno再起動で消えるため、画像はBucketeer（Amazon S3）に保存している
   config.active_storage.service = :amazon
 
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
@@ -46,9 +46,9 @@ Rails.application.configure do
   # Don't log any deprecations.
   config.active_support.report_deprecations = false
 
-  # HerokuのDBは1つ・Dynoも1つの構成なので、キャッシュはプロセス内メモリ、
-  # ジョブ（Active Storageの画像解析など）はWebプロセス内のスレッドで実行する。
-  # 永続化が必要になったらSolid Cache / Solid Queueとworker Dynoを検討する。
+  # NOTE: HerokuのDBは1つ・Dynoも1つの構成なので、キャッシュはプロセス内メモリ、
+  #       ジョブ（Active Storageの画像解析など）はWebプロセス内のスレッドで実行している
+  # TODO: 永続化が必要になったらSolid Cache / Solid Queueとworker Dynoを検討する
   config.cache_store = :memory_store
   config.active_job.queue_adapter = :async
 

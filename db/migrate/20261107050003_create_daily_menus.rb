@@ -1,5 +1,3 @@
-# NOTE: 「同じ提供日に同じ弁当タイプは1件まで」はDBの一意制約にしたかったが、弁当タイプを
-#       このテーブルにも複製する必要があり二重管理になるため、アプリ側の検証で表現している
 class CreateDailyMenus < ActiveRecord::Migration[8.1]
   def change
     create_table :daily_menus do |t|
