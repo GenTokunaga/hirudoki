@@ -1,7 +1,9 @@
 class OrderPrice
+  TAX_RATE_PERCENT = 8
+
   attr_reader :unit_price, :discount_per_unit, :quantity, :tax_rate_percent
 
-  def initialize(unit_price:, discount_per_unit:, quantity:, tax_rate_percent: Rails.configuration.x.hirudoki.tax_rate_percent)
+  def initialize(unit_price:, discount_per_unit:, quantity:, tax_rate_percent: TAX_RATE_PERCENT)
     @unit_price = unit_price
     @discount_per_unit = discount_per_unit
     @quantity = quantity

@@ -8,7 +8,7 @@ class DailyMenuSearch
   def period(today:)
     return served_on..served_on if served_on
 
-    today..(today + Rails.configuration.x.hirudoki.orderable_days_ahead!)
+    today..(today + DailyMenu::ORDERABLE_DAYS_AHEAD)
   end
 
   def daily_menus(today:)
