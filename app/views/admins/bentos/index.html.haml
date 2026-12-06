@@ -20,7 +20,7 @@
       %tbody
         - @bentos.each do |bento|
           %tr{ data: { test_id: dom_id(bento) } }
-            %td= bento_image_tag(bento, size: 64, variant: :thumb)
+            %td= bento_thumbnail_tag(bento, size: 64)
             %td.text-nowrap= Bento.human_enum_name(:bento_type, bento.bento_type)
             %td.text-nowrap= bento.name
             %td.text-end.text-nowrap= number_to_currency(bento.price)

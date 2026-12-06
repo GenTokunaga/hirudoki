@@ -7,7 +7,7 @@
   .card-body.p-4
     .row.g-4
       .col-md-auto
-        = bento_image_tag(@bento, size: 240, variant: :large)
+        = bento_full_image_tag(@bento, width: 240)
       .col-md
         %span.badge.text-bg-light.border= Bento.human_enum_name(:bento_type, @bento.bento_type)
         %h1.h4.mt-2.mb-2= @bento.name

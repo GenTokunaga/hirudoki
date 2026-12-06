@@ -9,7 +9,7 @@
       .card-body.p-4
         %h1.h4.mb-4 注文
         .d-flex.gap-3.mb-4{ data: { test_id: 'order-daily-menu' } }
-          = bento_image_tag(@daily_menu.bento, size: 88, variant: :thumb)
+          = bento_thumbnail_tag(@daily_menu.bento, size: 88)
           %div
             %p.mb-1= I18n.l(@daily_menu.served_on, format: :with_wday)
             %p.fw-bold.mb-1= @daily_menu.bento.name

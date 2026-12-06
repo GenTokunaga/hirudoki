@@ -87,15 +87,15 @@ describe Bento do
       expect(bento.errors[:image]).to include 'は 5MB 以下にしてください'
     end
 
-    it '一覧用・詳細用の大きさに縮小した画像を作れること' do
+    it '一覧用は正方形に切り抜き、詳細用は縦横比を保ったまま縮小した画像を作れること' do
       bento = create(:bento)
-      bento.image.attach(io: file_fixture('bento.png').open, filename: 'bento.png', content_type: 'image/png')
+      bento.image.attach(io: file_fixture('bento_landscape.png').open, filename: 'bento_landscape.png', content_type: 'image/png')
 
       thumb = bento.image.variant(:thumb).processed.image.blob.tap(&:analyze)
-      large = bento.image.variant(:large).processed.image.blob.tap(&:analyze)
+      full = bento.image.variant(:full).processed.image.blob.tap(&:analyze)
 
       expect(thumb.metadata.values_at(:width, :height)).to eq [176, 176]
-      expect(large.metadata.values_at(:width, :height)).to eq [480, 480]
+      expect(full.metadata.values_at(:width, :height)).to eq [480, 360]
     end
   end
 
