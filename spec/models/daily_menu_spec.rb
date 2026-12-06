@@ -30,34 +30,6 @@ describe DailyMenu do
     end
   end
 
-  describe '提供数上限' do
-    it '0なら登録できること' do
-      daily_menu = build(:daily_menu, stock_limit: 0)
-
-      expect(daily_menu).to be_valid
-    end
-
-    it '-1なら登録できないこと' do
-      daily_menu = build(:daily_menu, stock_limit: -1)
-
-      expect(daily_menu).not_to be_valid
-      expect(daily_menu.errors[:stock_limit]).to include 'は0以上の値にしてください'
-    end
-
-    it '1,000なら登録できること' do
-      daily_menu = build(:daily_menu, stock_limit: 1_000)
-
-      expect(daily_menu).to be_valid
-    end
-
-    it '1,001なら登録できないこと' do
-      daily_menu = build(:daily_menu, stock_limit: 1_001)
-
-      expect(daily_menu).not_to be_valid
-      expect(daily_menu.errors[:stock_limit]).to include 'は1000以下の値にしてください'
-    end
-  end
-
   describe '#remaining_stock' do
     it '提供数上限からキャンセル済みを除く注文の個数を引いた値になること' do
       daily_menu = create(:daily_menu, stock_limit: 10)

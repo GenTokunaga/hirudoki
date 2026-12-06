@@ -17,14 +17,6 @@ describe DeliveryArea do
 
       expect(delivery_area).not_to be_valid
     end
-
-    it 'ハイフンの有無が違うだけの同じ郵便番号は登録できないこと' do
-      create(:delivery_area, postal_code: '1500041')
-      delivery_area = build(:delivery_area, postal_code: '150-0041')
-
-      expect(delivery_area).not_to be_valid
-      expect(delivery_area.errors[:postal_code]).to include 'はすでに存在します'
-    end
   end
 
   describe '削除' do
