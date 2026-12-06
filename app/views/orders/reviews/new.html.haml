@@ -17,7 +17,7 @@
             .alert.alert-danger{ role: 'alert' }= message
           = f.input :rating, as: :radio_buttons, collection: rating_options
           = f.input :comment, as: :text, required: false, input_html: { rows: 4, maxlength: 1000 },
-                              hint: '任意です。1000 文字まで入力できます。'
+                              hint: '任意です。1000文字まで入力できます。'
           .d-flex.flex-wrap.gap-2
             = f.button :submit, '投稿する', class: 'btn-primary', data: { turbo_submits_with: '投稿中…' }
             = link_to '戻る', order_path(@order), class: 'btn btn-outline-secondary'

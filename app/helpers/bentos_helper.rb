@@ -44,7 +44,7 @@ module BentosHelper
 
   private
 
-  # NOTE: 検証エラーで再表示したフォームでは、保存されていない画像が添付されたままになり、variant の URL を作れない
+  # NOTE: 検証エラーで再表示したフォームでは、保存されていない画像が添付されたままになり、variantのURLを作れない
   def bento_image_displayable?(bento)
     bento.image.attached? && bento.image.persisted?
   end

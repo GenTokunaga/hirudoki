@@ -8,6 +8,6 @@ development:
 test:
   adapter: test
 
-# ActionCable は使う予定がないため、本番も DB を使わない async アダプタにする。
+# ActionCableは使う予定がないため、本番もDBを使わないasyncアダプタにする。
 production:
   adapter: async

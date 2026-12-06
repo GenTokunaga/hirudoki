@@ -33,7 +33,7 @@ describe '利用者の管理と請求', type: :system do
     expect(page).to have_no_content '鮭の塩焼き弁当'
   end
 
-  it '注文がない月は、請求額が 0 円でその旨が表示されること' do
+  it '注文がない月は、請求額が0円でその旨が表示されること' do
     user = create(:user)
 
     visit admins_user_path(user, month: '2026-10')

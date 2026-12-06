@@ -20,7 +20,7 @@ describe Review do
       expect(review.errors[:base]).to include '評価は、受取済みの注文にだけ投稿できます'
     end
 
-    it '同じ注文には 2 回目を投稿できないこと' do
+    it '同じ注文には2回目を投稿できないこと' do
       order = create(:order, :received)
       create(:review, order:)
       second_review = build(:review, order:)
@@ -31,19 +31,19 @@ describe Review do
   end
 
   describe '評価' do
-    it '1 なら投稿できること' do
+    it '1なら投稿できること' do
       expect(build(:review, rating: 1)).to be_valid
     end
 
-    it '0 なら投稿できないこと' do
+    it '0なら投稿できないこと' do
       expect(build(:review, rating: 0)).not_to be_valid
     end
 
-    it '5 なら投稿できること' do
+    it '5なら投稿できること' do
       expect(build(:review, rating: 5)).to be_valid
     end
 
-    it '6 なら投稿できないこと' do
+    it '6なら投稿できないこと' do
       expect(build(:review, rating: 6)).not_to be_valid
     end
   end

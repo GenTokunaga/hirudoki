@@ -11,7 +11,7 @@ describe '手動注文', type: :system do
 
     visit root_path
     within("[data-test-id='#{dom_id(daily_menu)}']") { click_link '注文する' }
-    select '2 個', from: '個数'
+    select '2個', from: '個数'
     select '渋谷区神南（〒150-0041）', from: '配達エリア'
     fill_in '配達先住所', with: '東京都渋谷区神南1-1-1'
     click_button '注文する'
@@ -20,7 +20,7 @@ describe '手動注文', type: :system do
     expect(page).to have_css "[data-test-id='order-status']", text: '注文済'
     expect(page).to have_content '12/2(水)'
     expect(page).to have_content '鮭の塩焼き弁当'
-    expect(page).to have_content '2 個'
+    expect(page).to have_content '2個'
     expect(page).to have_content '渋谷区神南'
     expect(page).to have_content '東京都渋谷区神南1-1-1'
     expect(page).to have_content '1,404円'
@@ -31,7 +31,7 @@ describe '手動注文', type: :system do
 
     visit new_daily_menu_order_path(create(:daily_menu, served_on: Date.new(2026, 12, 2)))
 
-    # NOTE: 「必須」のバッジは label.required の CSS（::after）で出しているため、クラスで確かめている
+    # NOTE: 「必須」のバッジはlabel.requiredのCSS（::after）で出しているため、クラスで確かめている
     expect(page).to have_css 'label.required', text: '個数'
     expect(page).to have_css 'label.required', text: '配達エリア'
     expect(page).to have_css 'label.required', text: '配達先住所'
@@ -75,7 +75,7 @@ describe '手動注文', type: :system do
     travel_to Time.zone.local(2026, 12, 1, 10, 1)
     click_button '注文する'
 
-    expect(page).to have_content '注文の締切（提供日当日 10:00）を過ぎているため注文できません'
+    expect(page).to have_content '注文の締切（提供日当日10:00）を過ぎているため注文できません'
     expect(page).to have_no_content '入力内容に誤りがあります。'
     expect(Order.count).to eq 0
   end
@@ -86,13 +86,13 @@ describe '手動注文', type: :system do
     sign_in create(:user)
 
     visit new_daily_menu_order_path(daily_menu)
-    select '2 個', from: '個数'
+    select '2個', from: '個数'
     select '渋谷区神南（〒150-0041）', from: '配達エリア'
     fill_in '配達先住所', with: '東京都渋谷区神南1-1-1'
     click_button '注文する'
 
     expect(page).to have_content '入力内容に誤りがあります。'
-    expect(page).to have_content '個数は残り 1 個以下にしてください'
+    expect(page).to have_content '個数は残り1個以下にしてください'
     expect(Order.count).to eq 0
   end
 end

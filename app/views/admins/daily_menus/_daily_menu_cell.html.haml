@@ -4,11 +4,7 @@
     - unless daily_menu.bento.on_sale?
       %span.badge.text-bg-secondary 非販売
     .small.text-body-secondary
-      残り
-      %span{ data: { test_id: 'remaining-stock' } }= daily_menu.remaining_stock
-      \/ 上限
-      %span{ data: { test_id: 'stock-limit' } }= daily_menu.stock_limit
-      個
+      残り#{tag.span(daily_menu.remaining_stock, data: { test_id: 'remaining-stock' })}個（上限#{tag.span(daily_menu.stock_limit, data: { test_id: 'stock-limit' })}個）
 - else
   %td.text-nowrap{ data: { test_id: "unregistered-#{served_on}-#{bento_type}" } }
     %span.badge.text-bg-warning 未登録

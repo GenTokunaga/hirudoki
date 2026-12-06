@@ -16,7 +16,7 @@
           %dt.col-sm-4 弁当
           %dd.col-sm-8= link_to @order.daily_menu.bento.name, bento_path(@order.daily_menu.bento)
           %dt.col-sm-4= Order.human_attribute_name(:quantity)
-          %dd.col-sm-8 #{@order.quantity} 個
+          %dd.col-sm-8 #{@order.quantity}個
           %dt.col-sm-4= Order.human_attribute_name(:delivery_area)
           %dd.col-sm-8= @order.delivery_area.name
           %dt.col-sm-4= Order.human_attribute_name(:delivery_address)

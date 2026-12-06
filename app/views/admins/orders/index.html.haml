@@ -1,7 +1,7 @@
 - content_for :title, '注文'
 %h1.h4.mb-3 注文
 = render 'admins/shared/served_on_nav', served_on: @served_on
-%h2.h5.mb-3 #{I18n.l(@served_on, format: :with_wday)} 提供分
+%h2.h5.mb-3 #{I18n.l(@served_on, format: :with_wday)}提供分
 - if @orders.empty?
   %p.text-body-secondary この提供日の注文はありません。
 - else
@@ -24,7 +24,7 @@
               = subscription_order_badge(order)
             %td.text-nowrap= order.user.name
             %td.text-nowrap= order.daily_menu.bento.name
-            %td.text-end.text-nowrap #{order.quantity} 個
+            %td.text-end.text-nowrap #{order.quantity}個
             %td.text-nowrap= order.delivery_area.name
             %td.text-end.text-nowrap= number_to_currency(order.total_price)
             %td= order_status_badge(order)

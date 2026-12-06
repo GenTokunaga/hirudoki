@@ -31,7 +31,7 @@ class Order < ApplicationRecord
     validate :quantity_must_be_within_daily_limit
   end
   # NOTE: 管理者のステータス変更は自由にできるが、キャンセル済から戻すと、空いた枠に入った他の注文と合わせて
-  #       残数や 1 日の上限を超えることがあるため、戻すときだけ確認している
+  #       残数や1日の上限を超えることがあるため、戻すときだけ確認している
   validate :restored_quantity_must_be_within_limits, on: :status_change, if: :restored_from_cancellation?
 
   scope :not_canceled, -> { where.not(status: :canceled) }
@@ -106,7 +106,7 @@ class Order < ApplicationRecord
     errors.add(:delivery_area, :inactive)
   end
 
-  # NOTE: 定期注文の生成は残数を見ないため（仕様 3-3）、残数を超えた献立の注文もある。仕様 1-3 で生成した注文も
+  # NOTE: 定期注文の生成は残数を見ないため（仕様3-3）、残数を超えた献立の注文もある。仕様1-3で生成した注文も
   #       個数を変更できるため、減らす変更まで止めないよう、新しく注文するときと個数を増やすときだけ確認している
   def quantity_must_be_within_remaining_stock
     return if quantity.blank? || (persisted? && quantity <= quantity_in_database) || !quantity_limit.exceeds_remaining_stock?

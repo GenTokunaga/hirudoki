@@ -27,7 +27,7 @@ describe '日別献立の管理', type: :system do
     end
   end
 
-  it '同じ提供日に同じ弁当タイプの献立を 2 件目として登録できないこと' do
+  it '同じ提供日に同じ弁当タイプの献立を2件目として登録できないこと' do
     create(:daily_menu, served_on: Date.new(2026, 12, 1), bento: create(:bento, bento_type: :japanese))
     create(:bento, name: '肉じゃが弁当', bento_type: :japanese)
 
@@ -38,7 +38,7 @@ describe '日別献立の管理', type: :system do
     click_button '登録する'
 
     expect(page).to have_content '入力内容に誤りがあります。下記の項目を確認してください。'
-    expect(page).to have_content '弁当は、2026/12/01 に同じ弁当タイプ（和食）の献立がすでにあるため選べません', count: 1
+    expect(page).to have_content '弁当は、2026/12/01に同じ弁当タイプ（和食）の献立がすでにあるため選べません', count: 1
     expect(DailyMenu.count).to eq 1
   end
 

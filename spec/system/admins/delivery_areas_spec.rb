@@ -29,7 +29,7 @@ describe '配達エリアの管理', type: :system do
     end
   end
 
-  it '郵便番号が 7 桁でないと登録できないこと' do
+  it '郵便番号が7桁でないと登録できないこと' do
     visit new_admins_delivery_area_path
 
     fill_in 'エリア名', with: '渋谷区神南一丁目'

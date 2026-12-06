@@ -11,7 +11,7 @@
 # Dir[Rails.root.join('lib/components/**/*.rb')].each { |f| require f }
 
 # Use this setup block to configure all options available in SimpleForm.
-# NOTE: simple_form:install --bootstrap が生成した設定をそのまま使うため、ブロックの長さの指摘は対象外にしている
+# NOTE: simple_form:install --bootstrapが生成した設定をそのまま使うため、ブロックの長さの指摘は対象外にしている
 SimpleForm.setup do |config| # rubocop:disable Metrics/BlockLength
   # Default class for buttons
   config.button_class = 'btn'
@@ -21,7 +21,7 @@ SimpleForm.setup do |config| # rubocop:disable Metrics/BlockLength
 
   # How the label text should be generated altogether with the required text.
   # NOTE: 必須マークをラベルの文字に含めると、読み上げやテストでのラベル名が「氏名 *」になるため、
-  #       ラベルは項目名だけにして、必須マークは CSS（label.required::after）で表示している
+  #       ラベルは項目名だけにして、必須マークはCSS（label.required::after）で表示している
   config.label_text = ->(label, _required, _explicit_label) { label }
 
   # Define the way to render check boxes / radio buttons with labels.

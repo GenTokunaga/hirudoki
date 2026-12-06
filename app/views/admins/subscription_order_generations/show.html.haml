@@ -4,13 +4,13 @@
   .card-body
     = render 'form', generation: @generation
 .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.mb-3
-  %h2.h5.mb-0 #{I18n.l(@generation.served_on, format: :with_wday)} 提供分の状況
+  %h2.h5.mb-0 #{I18n.l(@generation.served_on, format: :with_wday)}提供分の状況
   = link_to 'この日の注文一覧を見る', admins_orders_path(served_on: @generation.served_on), class: 'btn btn-sm btn-outline-secondary'
 - if @generation.weekend?
-  %p.text-body-secondary{ data: { test_id: 'generation-weekend' } } 土日は配達がないため、定期注文は生成しません。
+  %p.text-body-secondary{ data: { test_id: 'generation-weekend' } } 定期注文は平日（月〜金）のみです。
 - else
   %section.mb-4
-    %h3.h6 生成した注文（#{@subscription_orders.size} 件）
+    %h3.h6 生成した注文（#{@subscription_orders.size}件）
     - if @subscription_orders.empty?
       %p.text-body-secondary 生成した注文はありません。
     - else
@@ -30,11 +30,11 @@
                 %td.text-nowrap= link_to "##{order.id}", admins_order_path(order)
                 %td.text-nowrap= order.user.name
                 %td.text-nowrap= order.daily_menu.bento.name
-                %td.text-end.text-nowrap #{order.quantity} 個
+                %td.text-end.text-nowrap #{order.quantity}個
                 %td.text-end.text-nowrap= number_to_currency(order.total_price)
                 %td= order_status_badge(order)
   %section.mb-4
-    %h3.h6 生成されない設定（#{@skipped_subscriptions.size} 件）
+    %h3.h6 生成されない設定（#{@skipped_subscriptions.size}件）
     - if @skipped_subscriptions.empty?
       %p.text-body-secondary 生成されない設定はありません。
     - else
@@ -51,9 +51,9 @@
                 %td= t("subscription_order_generation.skip_reasons.#{skip.reason}")
   - if @pending_subscriptions.any?
     %section
-      %h3.h6 まだ生成していない設定（#{@pending_subscriptions.size} 件）
+      %h3.h6 まだ生成していない設定（#{@pending_subscriptions.size}件）
       %p.small.text-body-secondary 生成すると、これらの設定から注文が作られます。
       %ul.list-group{ data: { test_id: 'pending-subscriptions' } }
         - @pending_subscriptions.each do |subscription|
           %li.list-group-item{ data: { test_id: dom_id(subscription) } }
-            #{subscription.user.name}（#{Subscription.human_enum_name(:bento_type, subscription.bento_type)} #{subscription.quantity} 個）
+            #{subscription.user.name}（#{Subscription.human_enum_name(:bento_type, subscription.bento_type)} #{subscription.quantity}個）

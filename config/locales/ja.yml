@@ -18,7 +18,7 @@ ja:
         canceled: キャンセル済
   devise:
     failure:
-      # NOTE: 管理者は画面から登録できないため、Devise 標準の「アカウント登録してください」を案内しない文言に変えている
+      # NOTE: 管理者は画面から登録できないため、Devise標準の「アカウント登録してください」を案内しない文言に変えている
       admin:
         unauthenticated: 管理者としてログインしてください。
   layouts:
@@ -26,7 +26,7 @@ ja:
       subscription_balloon: 通常の注文より%{discount}お得！
   subscriptions:
     index:
-      description: 曜日ごとに決まった種類のお弁当を配達！通常の注文より%{discount}お得！
+      description: 曜日ごとに決まった種類のお弁当を配達します。通常の注文より、お弁当1個あたり%{discount}引きになります。
   date:
     formats:
       with_wday: '%-m/%-d(%a)'
@@ -36,7 +36,7 @@ ja:
       already_generated: すでに生成済み（キャンセル済みを含む）
       no_daily_menu: 同じ弁当タイプの販売中の献立がない
       inactive_delivery_area: 配達エリアが無効
-      exceeds_daily_limit: 同じ提供日の注文と合わせて 1 日 3 個を超える
+      exceeds_daily_limit: 同じ提供日の注文と合わせて1日3個を超える
   activemodel:
     errors:
       models:
@@ -44,8 +44,8 @@ ja:
           attributes:
             served_on:
               past: に過去の日付は指定できません
-              deadline_passed: が当日の場合、生成できるのは %{deadline} までです
-              too_far_ahead: は %{days} 日先までにしてください
+              deadline_passed: が当日の場合、生成できるのは%{deadline}までです
+              too_far_ahead: は%{days}日先までにしてください
     attributes:
       subscription_order_generation:
         served_on: 対象日
@@ -55,12 +55,12 @@ ja:
         bento:
           attributes:
             image:
-              invalid_content_type: は JPEG・PNG・WebP のいずれかにしてください
-              too_large: は %{size} 以下にしてください
+              invalid_content_type: はJPEG・PNG・WebPのいずれかにしてください
+              too_large: は%{size}以下にしてください
         daily_menu:
           attributes:
             bento_id:
-              bento_type_taken: 'は、%{served_on} に同じ弁当タイプ（%{bento_type}）の献立がすでにあるため選べません'
+              bento_type_taken: 'は、%{served_on}に同じ弁当タイプ（%{bento_type}）の献立がすでにあるため選べません'
               ordered_menu_unchangeable: は、注文がある献立のため変更できません
             served_on:
               ordered_menu_unchangeable: は、注文がある献立のため変更できません
@@ -77,18 +77,18 @@ ja:
               inactive: は現在配達を受け付けていません
         order:
           bento_not_on_sale: この弁当は現在販売していないため注文できません
-          deadline_passed: 注文の締切（提供日当日 %{deadline}）を過ぎているため注文できません
-          too_far_ahead: 注文できるのは %{days} 日先の提供日までです
+          deadline_passed: 注文の締切（提供日当日%{deadline}）を過ぎているため注文できません
+          too_far_ahead: 注文できるのは%{days}日先の提供日までです
           unchangeable_status: '%{status}の注文は、個数の変更やキャンセルができません'
-          change_deadline_passed: 締切（提供日当日 %{deadline}）を過ぎたため、個数の変更やキャンセルができません
-          restoration_exceeds_remaining_stock: キャンセル済から戻すと残数を超えるため変更できません（この注文 %{quantity} 個、残り %{remaining_stock} 個）
-          restoration_exceeds_daily_limit: キャンセル済から戻すと、この利用者の同じ提供日の注文が %{limit} 個を超えるため変更できません（この注文 %{quantity} 個、注文済み %{ordered_quantity} 個）
+          change_deadline_passed: 締切（提供日当日%{deadline}）を過ぎたため、個数の変更やキャンセルができません
+          restoration_exceeds_remaining_stock: キャンセル済から戻すと残数を超えるため変更できません（この注文%{quantity}個、残り%{remaining_stock}個）
+          restoration_exceeds_daily_limit: キャンセル済から戻すと、この利用者の同じ提供日の注文が%{limit}個を超えるため変更できません（この注文%{quantity}個、注文済み%{ordered_quantity}個）
           attributes:
             delivery_area:
               inactive: は現在配達を受け付けていません
             quantity:
-              exceeds_remaining_stock: は残り %{remaining_stock} 個以下にしてください
-              exceeds_daily_limit: は、同じ提供日の注文と合わせて %{limit} 個までです（注文済み %{ordered_quantity} 個）
+              exceeds_remaining_stock: は残り%{remaining_stock}個以下にしてください
+              exceeds_daily_limit: は、同じ提供日の注文と合わせて%{limit}個までです（注文済み%{ordered_quantity}個）
     models:
       user: 利用者
       admin: 管理者

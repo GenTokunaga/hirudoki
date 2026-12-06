@@ -38,7 +38,7 @@ class DailyMenu < ApplicationRecord
     [stock_limit - ordered_quantity, 0].max
   end
 
-  # NOTE: 仕様の「10:00 を過ぎたら利用者は変更できない」に合わせ、10:00 ちょうどを締切後としている（docs/decisions.md 参照）
+  # NOTE: 仕様の「10:00を過ぎたら利用者は変更できない」に合わせ、10:00ちょうどを締切後としている（docs/decisions.md参照）
   def before_deadline?(time)
     time < order_deadline
   end
@@ -57,7 +57,7 @@ class DailyMenu < ApplicationRecord
 
   private
 
-  # NOTE: 弁当タイプは弁当テーブルにしかないため DB の一意制約にできず、アプリ側で確認している（docs/decisions.md 参照）。
+  # NOTE: 弁当タイプは弁当テーブルにしかないためDBの一意制約にできず、アプリ側で確認している（docs/decisions.md参照）。
   #       同時に登録されると重複しうるが、献立を登録するのは管理者だけなので許容している
   def bento_type_must_be_unique_on_served_on
     return if served_on.blank? || bento.blank?

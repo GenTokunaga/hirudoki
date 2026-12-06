@@ -59,8 +59,8 @@ describe '共通レイアウト', type: :system do
   end
 
   describe '管理画面のハンバーガーメニュー' do
-    # NOTE: 開閉は Bootstrap の JS で動くため本当は :js で押して確かめたいが、Chrome 158 では Capybara の後片付け
-    #       （Storage.clearDataForOrigin に '*' を渡す）が失敗して Selenium のスペックが動かないため、
+    # NOTE: 開閉はBootstrapのJSで動くため本当は :jsで押して確かめたいが、Chrome 158ではCapybaraの後片付け
+    #       （Storage.clearDataForOriginに '*' を渡す）が失敗してSeleniumのスペックが動かないため、
     #       ボタンが開く対象とメニューの中身を確かめている
     it 'メニューのボタンが管理画面のメニューを開く対象にしていて、メニューから移動した先が現在地になること' do
       sign_in create(:admin), scope: :admin
@@ -130,7 +130,7 @@ describe '共通レイアウト', type: :system do
   end
 
   describe 'ナビゲーションの現在地表示' do
-    it '表示中のページのリンクだけに aria-current="page" が付くこと' do
+    it '表示中のページのリンクだけにaria-current="page" が付くこと' do
       visit new_user_session_path
 
       within 'header' do

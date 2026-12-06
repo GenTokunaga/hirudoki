@@ -1,8 +1,8 @@
-# NOTE: 本番のパスワードをコードや Git の履歴に残さないため、テストアカウントは環境変数で渡す。
+# NOTE: 本番のパスワードをコードやGitの履歴に残さないため、テストアカウントは環境変数で渡す。
 #       開発環境では未設定なら仮の値を使い、本番では仮の値で公開しないよう未設定ならエラーにしている。
 def seed_value(key, development_default)
   ENV.fetch(key) do
-    raise "環境変数 #{key} を設定してください" if Rails.env.production?
+    raise "環境変数#{key}を設定してください" if Rails.env.production?
 
     development_default
   end
@@ -26,7 +26,7 @@ bento_attributes = [
   { name: 'チキン南蛮弁当', bento_type: :western, price: 680, description: '甘酢にくぐらせたチキンに、自家製のタルタルソースをかけました。' },
   { name: '麻婆豆腐弁当', bento_type: :chinese, price: 640, description: '山椒の効いた麻婆豆腐に、春雨サラダを合わせました。' },
   { name: '酢豚弁当', bento_type: :chinese, price: 660, description: '野菜たっぷりの酢豚に、中華風の卵スープの具を添えました。' },
-  { name: '彩り野菜弁当', bento_type: :healthy, price: 720, description: '10 種類の野菜と雑穀米で、500kcal 以下に抑えました。' },
+  { name: '彩り野菜弁当', bento_type: :healthy, price: 720, description: '10種類の野菜と雑穀米で、500kcal以下に抑えました。' },
   { name: '鶏むね肉のグリル弁当', bento_type: :healthy, price: 740, description: '鶏むね肉のハーブグリルと、玄米・温野菜の組み合わせです。' },
 ]
 
@@ -74,7 +74,7 @@ delivery_area = DeliveryArea.find_by!(postal_code: '1500041')
   { rating: 4, comment: '副菜の卵焼きが甘めで好みでした。', posted_at: '18:20' },
   { rating: 4, comment: '', posted_at: '13:10' },
 ].zip(DailyMenu.where(bento: reviewed_bento, served_on: ...Date.current).order(:served_on)).each do |review_attributes, daily_menu|
-  # NOTE: 月の初めは提供済みの献立が 3 日分ないため、ある分だけ評価を作る
+  # NOTE: 月の初めは提供済みの献立が3日分ないため、ある分だけ評価を作る
   break if daily_menu.nil?
 
   # NOTE: 評価一覧の並び順（新しい順）を画面で確かめられるよう、受け取った日の昼〜夜に投稿した日時にしている
@@ -90,7 +90,7 @@ delivery_area = DeliveryArea.find_by!(postal_code: '1500041')
   end
 end
 
-# NOTE: 製造・配達リストや請求額を画面で確かめられるよう、ログインに使わない利用者も 1 人作る。
+# NOTE: 製造・配達リストや請求額を画面で確かめられるよう、ログインに使わない利用者も1人作る。
 #       ログインさせない利用者なので、パスワードは推測できない値にしている
 other_user = User.find_or_create_by!(email: 'hanako@example.com') do |u|
   u.name = 'ひるどき 花子'
@@ -111,8 +111,8 @@ end
   end
 end
 
-# NOTE: 太郎の定期注文（月・水）を生成しても 1 日 3 個を超えないよう、火・木の献立に入れる。
-#       花子は火曜の定期注文と手動の注文を合わせて 3 個を超えるため、生成すると「1 日の上限を超える」でスキップされる
+# NOTE: 太郎の定期注文（月・水）を生成しても1日3個を超えないよう、火・木の献立に入れる。
+#       花子は火曜の定期注文と手動の注文を合わせて3個を超えるため、生成すると「1日の上限を超える」でスキップされる
 next_tuesday = (Date.tomorrow..).find(&:tuesday?)
 next_thursday = (Date.tomorrow..).find(&:thursday?)
 sample_orders = [

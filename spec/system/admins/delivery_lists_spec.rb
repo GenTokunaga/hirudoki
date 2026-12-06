@@ -22,9 +22,9 @@ describe '製造・配達リスト', type: :system do
     fill_in '提供日', with: '2026-12-02'
     click_button '表示'
 
-    expect(page).to have_css 'h2', text: '12/2(水) 提供分'
+    expect(page).to have_css 'h2', text: '12/2(水)提供分'
     within "[data-test-id='production-list']" do
-      expect(page).to have_css "[data-test-id='#{dom_id(salmon)}'] [data-test-id='total-quantity']", text: '5 個'
+      expect(page).to have_css "[data-test-id='#{dom_id(salmon)}'] [data-test-id='total-quantity']", text: '5個'
       expect(page).to have_no_content 'ハンバーグ弁当'
     end
     within "[data-test-id='delivery-list']" do
@@ -34,7 +34,7 @@ describe '製造・配達リスト', type: :system do
         expect(page).to have_content '山田 太郎'
         expect(page).to have_content '090-1111-2222'
         expect(page).to have_content '鮭の塩焼き弁当'
-        expect(page).to have_content '3 個'
+        expect(page).to have_content '3個'
       end
       expect(page).to have_no_content 'キャンセル 次郎'
     end

@@ -11,7 +11,7 @@ class SubscriptionOrderGeneration
   validates :served_on, presence: true
   validate :served_on_must_be_generatable
 
-  # NOTE: Order#submit と同じく成否を返し、コントローラーで分岐できるようにしている。
+  # NOTE: Order#submitと同じく成否を返し、コントローラーで分岐できるようにしている。
   #       結果を返す動詞のメソッドで述語ではないため、? を付ける命名の指摘は外している
   def submit(now:) # rubocop:disable Naming/PredicateMethod
     @now = now
@@ -23,7 +23,7 @@ class SubscriptionOrderGeneration
     served_on.saturday? || served_on.sunday?
   end
 
-  # NOTE: 実行結果は保存していないため、生成後の画面ではその日の今の状況を DB から組み立て直して表示している
+  # NOTE: 実行結果は保存していないため、生成後の画面ではその日の今の状況をDBから組み立て直して表示している
   def subscription_orders
     orders_served_on.where.not(subscription_id: nil).preload(:user, daily_menu: :bento).order(:id)
   end

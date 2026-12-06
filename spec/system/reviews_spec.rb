@@ -35,7 +35,7 @@ describe '評価の投稿', type: :system do
 
     visit new_order_review_path(order)
 
-    # NOTE: 「必須」のバッジは CSS の ::after で出しているため、バッジが付く要素（必須のクラスの付いた見出し）で確かめている
+    # NOTE: 「必須」のバッジはCSSの ::afterで出しているため、バッジが付く要素（必須のクラスの付いた見出し）で確かめている
     expect(page).to have_css 'fieldset.required > legend', text: '評価'
     expect(page).to have_no_css 'label.required', text: 'コメント'
   end

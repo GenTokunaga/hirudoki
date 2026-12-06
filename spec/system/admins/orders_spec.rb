@@ -13,11 +13,11 @@ describe '注文の管理', type: :system do
 
     visit admins_orders_path
 
-    expect(page).to have_css 'h2', text: '12/1(火) 提供分'
+    expect(page).to have_css 'h2', text: '12/1(火)提供分'
     within("[data-test-id='#{dom_id(today_order)}']") do
       expect(page).to have_content '山田 太郎'
       expect(page).to have_content '鮭の塩焼き弁当'
-      expect(page).to have_content '2 個'
+      expect(page).to have_content '2個'
       expect(page).to have_content '1,404円'
       expect(page).to have_content '注文済'
     end
@@ -25,7 +25,7 @@ describe '注文の管理', type: :system do
 
     click_link '次の日 ›'
 
-    expect(page).to have_css 'h2', text: '12/2(水) 提供分'
+    expect(page).to have_css 'h2', text: '12/2(水)提供分'
     expect(page).to have_css "[data-test-id='#{dom_id(tomorrow_order)}']", text: '佐藤 花子'
     expect(page).to have_no_content '山田 太郎'
   end
@@ -78,7 +78,7 @@ describe '注文の管理', type: :system do
     select '注文済', from: 'ステータス'
     click_button 'ステータスを変更する'
 
-    expect(page).to have_content 'キャンセル済から戻すと残数を超えるため変更できません（この注文 2 個、残り 1 個）'
+    expect(page).to have_content 'キャンセル済から戻すと残数を超えるため変更できません（この注文2個、残り1個）'
     expect(page).to have_css "[data-test-id='order-status']", text: 'キャンセル済'
     expect(order.reload).to be_canceled
   end

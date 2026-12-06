@@ -1,5 +1,5 @@
 class Subscription < ApplicationRecord
-  # NOTE: 曜日は Date#wday と同じ番号で持つ（1=月 〜 5=金）。生成時に対象日の wday とそのまま比較できるため
+  # NOTE: 曜日はDate#wdayと同じ番号で持つ（1=月 〜5=金）。生成時に対象日のwdayとそのまま比較できるため
   WDAYS = (1..5)
   DISCOUNT_PER_UNIT = 50
 

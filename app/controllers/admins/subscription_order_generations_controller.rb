@@ -23,7 +23,7 @@ class Admins::SubscriptionOrderGenerationsController < Admins::ApplicationContro
 
   # NOTE: 画面の一覧はその日の累計なので、通知では今回新しく作った件数だと分かるようにしている
   def generation_notice
-    "#{I18n.l(@generation.served_on, format: :with_wday)} 提供分の定期注文を生成しました。" \
-      "今回新しく作った注文は #{@generation.generated_orders.size} 件です。"
+    "#{I18n.l(@generation.served_on, format: :with_wday)}提供分の定期注文を生成しました。" \
+      "今回新しく作った注文は#{@generation.generated_orders.size}件です。"
   end
 end

@@ -19,7 +19,7 @@ describe 'マイページ', type: :system do
     expect(page.body.index(dom_id(newer_order))).to be < page.body.index(dom_id(older_order))
     within("[data-test-id='#{dom_id(newer_order)}']") do
       expect(page).to have_content 'ハンバーグ弁当'
-      expect(page).to have_content '2 個'
+      expect(page).to have_content '2個'
       expect(page).to have_content '1,296円'
       expect(page).to have_content '注文済'
       click_link '12/3(木)'

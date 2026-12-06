@@ -14,7 +14,7 @@ class OrderPrice
     discounted_unit_price * quantity
   end
 
-  # NOTE: Float の誤差を避けるため、税率をパーセントの整数で持ち、整数の割り算で 1 円未満を切り捨てている
+  # NOTE: Floatの誤差を避けるため、税率をパーセントの整数で持ち、整数の割り算で1円未満を切り捨てている
   def tax
     subtotal * tax_rate_percent / 100
   end

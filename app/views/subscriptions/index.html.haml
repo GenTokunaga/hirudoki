@@ -15,5 +15,5 @@
           = subscription_status_badge(subscription)
         .d-flex.flex-wrap.column-gap-3.mt-1
           %span= Subscription.human_enum_name(:bento_type, subscription.bento_type)
-          %span.text-nowrap #{subscription.quantity} 個
+          %span.text-nowrap #{subscription.quantity}個
           %span= subscription.delivery_area.name

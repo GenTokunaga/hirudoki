@@ -1,6 +1,6 @@
 module OrdersHelper
   def quantity_options
-    Order::QUANTITY_RANGE.map { ["#{it} 個", it] }
+    Order::QUANTITY_RANGE.map { ["#{it}個", it] }
   end
 
   def delivery_area_options

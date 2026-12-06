@@ -11,7 +11,7 @@ class User < ApplicationRecord
   validates :name, presence: true, length: { maximum: 50 }
   validates :phone_number, presence: true, format: { with: PHONE_NUMBER_FORMAT, allow_blank: true }
 
-  # NOTE: 仕様 3-6。請求は注文日ではなく提供日の月で集計し、キャンセル済みは含めない
+  # NOTE: 仕様3-6。請求は注文日ではなく提供日の月で集計し、キャンセル済みは含めない
   def billing_amount_for(month)
     orders_served_in(month).not_canceled.sum(:total_price)
   end
