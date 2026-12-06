@@ -32,14 +32,17 @@
 - Ruby 3.4.13 / Rails 8.1 / PostgreSQL
 - ビュー：Haml、Bootstrap（cssbundling-rails）、simple_form
 - 認証：Devise（利用者 `User` と管理者 `Admin` を別モデル・別セッションに分ける）
-- 画像：Active Storage（本番は外部ストレージ）
+- 画像：Active Storage（本番は外部ストレージ）、image_processing + libvips で表示サイズに合わせて縮小
 - テスト：RSpec（model spec / system spec）、FactoryBot、Capybara
 - 静的解析：RuboCop（sgcop）、haml-lint、Brakeman
 - デプロイ：Heroku（`Procfile` の `release` でマイグレーション）
 
 ## セットアップ
 
+画像のリサイズに libvips を使うため、先にインストールしておきます（Linux なら `apt install libvips`）。
+
 ```bash
+brew install vips
 bundle install
 yarn install
 bin/rails db:prepare   # DB 作成・マイグレーション・シード

@@ -6,6 +6,7 @@ gem 'cssbundling-rails'
 gem 'devise'
 gem 'devise-i18n'
 gem 'haml-rails'
+gem 'image_processing'
 gem 'importmap-rails'
 gem 'jbuilder'
 gem 'kamal', require: false
@@ -15,6 +16,9 @@ gem 'propshaft'
 gem 'puma'
 gem 'rails', '~> 8.1.4'
 gem 'rails-i18n'
+# NOTE: ruby-vips は require した時点で libvips を開こうとし、libvips のない環境ではアプリが起動しなくなる。
+#       Active Storage が画像を変換・解析するときに読み込むので、起動時には読み込まない
+gem 'ruby-vips', require: false
 gem 'simple_form'
 gem 'stimulus-rails'
 gem 'thruster', require: false

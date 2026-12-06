@@ -7,7 +7,7 @@
   = f.input :position, hint: '小さい順に表示します。', input_html: { min: 1, max: 9_999, step: 1 }
   = f.input :on_sale, label: '販売する', hint: '外すと利用者の献立一覧に表示されなくなります。'
   - if bento.image.attached? && bento.image.persisted?
-    .mb-2= bento_image_tag(bento, size: 120)
+    .mb-2= bento_image_tag(bento, size: 120, variant: :large)
   = f.input :image, as: :file, hint: 'JPEG・PNG・WebP（5MB まで）。選び直すと差し替えます。', input_html: { accept: Bento::IMAGE_CONTENT_TYPES.join(',') }
   .d-flex.flex-wrap.gap-2
     = f.button :submit, submit_label, class: 'btn-primary', data: { turbo_submits_with: '保存中…' }

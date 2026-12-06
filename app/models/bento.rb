@@ -5,7 +5,12 @@ class Bento < ApplicationRecord
 
   enum :bento_type, BENTO_TYPES, validate: true
 
-  has_one_attached :image
+  # NOTE: 高解像度ディスプレイでもぼやけないよう、表示サイズの 2 倍の大きさで切り出している。
+  #       表示サイズごとに variant を作ると変換と保存が増えるため、一覧用と詳細用の 2 つにまとめた
+  has_one_attached :image do |attachable|
+    attachable.variant :thumb, resize_to_fill: [176, 176], preprocessed: true
+    attachable.variant :large, resize_to_fill: [480, 480], preprocessed: true
+  end
   # NOTE: 仕様 3-7。販売をやめるときは削除ではなく非販売にする運用のため、献立から参照されていれば削除できなくしている。
   #       注文は献立を参照し、献立は注文があると削除できないので、注文のある弁当もここで削除できなくなる
   has_many :daily_menus, dependent: :restrict_with_error

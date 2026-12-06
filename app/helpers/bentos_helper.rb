@@ -3,9 +3,9 @@ module BentosHelper
     Bento.bento_types.keys.map { [Bento.human_enum_name(:bento_type, it), it] }
   end
 
-  def bento_image_tag(bento, size:)
+  def bento_image_tag(bento, size:, variant:)
     if bento.image.attached? && bento.image.persisted?
-      image_tag bento.image, alt: bento.name, width: size, height: size, class: 'rounded object-fit-cover'
+      image_tag bento.image.variant(variant), alt: bento.name, width: size, height: size, class: 'rounded object-fit-cover'
     else
       tag.div '画像なし', class: 'rounded bg-body-secondary text-body-secondary small d-flex align-items-center justify-content-center',
                       style: "width: #{size}px; height: #{size}px;"

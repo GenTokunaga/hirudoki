@@ -22,7 +22,7 @@
           .col
             .card.h-100{ data: { test_id: dom_id(daily_menu) } }
               .card-body.d-flex.gap-3
-                = bento_image_tag(daily_menu.bento, size: 88)
+                = bento_image_tag(daily_menu.bento, size: 88, variant: :thumb)
                 .flex-grow-1
                   %span.badge.text-bg-light.border= Bento.human_enum_name(:bento_type, daily_menu.bento.bento_type)
                   %h3.h6.mt-2.mb-1= link_to daily_menu.bento.name, bento_path(daily_menu.bento)
