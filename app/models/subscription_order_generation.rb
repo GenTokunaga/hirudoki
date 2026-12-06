@@ -39,6 +39,8 @@ class SubscriptionOrderGeneration
   private
 
   # NOTE: 同じ日を同時に生成すると、互いの生成済みの注文が見えず二重に作られるため、対象の設定に行ロックを掛けて順番に処理している
+  #       ordersの一意インデックス（subscription_id, daily_menu_id）は、ロックが効かなくなったときの保険。
+  #       ロックがある限り違反は起きず、起きたら不具合なので、RecordNotUniqueはrescueせずにエラーのままにしている
   def generate_orders
     @generated_orders = []
     @skips = []

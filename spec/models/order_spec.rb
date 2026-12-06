@@ -292,4 +292,21 @@ describe Order do
       expect(order.change_status(:received)).to be true
     end
   end
+
+  describe '定期注文から作った注文の一意制約' do
+    it '同じ定期注文設定から同じ献立の注文を2件目として保存するとDBが弾くこと' do
+      daily_menu = create(:daily_menu)
+      subscription = create(:subscription)
+      create(:order, daily_menu:, subscription:)
+
+      expect { create(:order, daily_menu:, subscription:) }.to raise_error(ActiveRecord::RecordNotUnique)
+    end
+
+    it '定期注文設定のない通常の注文は、同じ献立に何件でも保存できること' do
+      daily_menu = create(:daily_menu)
+      create(:order, daily_menu:)
+
+      expect { create(:order, daily_menu:) }.not_to raise_error
+    end
+  end
 end

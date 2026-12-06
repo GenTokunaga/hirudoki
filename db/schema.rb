@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_15_130906) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -62,7 +62,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_15_130906) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.check_constraint "\"position\" >= 1 AND \"position\" <= 9999", name: "bentos_position_check"
-    t.check_constraint "bento_type::text = ANY (ARRAY['japanese'::character varying, 'western'::character varying, 'chinese'::character varying, 'healthy'::character varying]::text[])", name: "bentos_bento_type_check"
+    t.check_constraint "bento_type::text = ANY (ARRAY['japanese'::character varying::text, 'western'::character varying::text, 'chinese'::character varying::text, 'healthy'::character varying::text])", name: "bentos_bento_type_check"
     t.check_constraint "price >= 0 AND price <= 100000", name: "bentos_price_check"
   end
 
@@ -102,11 +102,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_15_130906) do
     t.datetime "updated_at", null: false
     t.index ["daily_menu_id"], name: "index_orders_on_daily_menu_id"
     t.index ["delivery_area_id"], name: "index_orders_on_delivery_area_id"
-    t.index ["subscription_id"], name: "index_orders_on_subscription_id"
+    t.index ["subscription_id", "daily_menu_id"], name: "index_orders_on_subscription_id_and_daily_menu_id", unique: true
     t.index ["user_id"], name: "index_orders_on_user_id"
     t.check_constraint "discount_per_unit >= 0", name: "orders_discount_per_unit_check"
     t.check_constraint "quantity >= 1 AND quantity <= 3", name: "orders_quantity_check"
-    t.check_constraint "status::text = ANY (ARRAY['ordered'::character varying, 'received'::character varying, 'canceled'::character varying]::text[])", name: "orders_status_check"
+    t.check_constraint "status::text = ANY (ARRAY['ordered'::character varying::text, 'received'::character varying::text, 'canceled'::character varying::text])", name: "orders_status_check"
     t.check_constraint "total_price >= 0", name: "orders_total_price_check"
     t.check_constraint "unit_price >= 0", name: "orders_unit_price_check"
   end
@@ -134,7 +134,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_15_130906) do
     t.index ["delivery_area_id"], name: "index_subscriptions_on_delivery_area_id"
     t.index ["user_id", "wday"], name: "index_subscriptions_on_user_id_and_wday", unique: true
     t.index ["user_id"], name: "index_subscriptions_on_user_id"
-    t.check_constraint "bento_type::text = ANY (ARRAY['japanese'::character varying, 'western'::character varying, 'chinese'::character varying, 'healthy'::character varying]::text[])", name: "subscriptions_bento_type_check"
+    t.check_constraint "bento_type::text = ANY (ARRAY['japanese'::character varying::text, 'western'::character varying::text, 'chinese'::character varying::text, 'healthy'::character varying::text])", name: "subscriptions_bento_type_check"
     t.check_constraint "quantity >= 1 AND quantity <= 3", name: "subscriptions_quantity_check"
     t.check_constraint "wday >= 1 AND wday <= 5", name: "subscriptions_wday_check"
   end
