@@ -9,7 +9,7 @@
   = f.input :delivery_address, input_html: { autocomplete: 'street-address', maxlength: 255 }
   = f.input :active, label: '有効にする', hint: '外すと、この曜日の定期注文は作られなくなります。'
   %p.small.text-body-secondary
-    定期注文は 1 個あたり #{number_to_currency(Rails.configuration.x.hirudoki.subscription_discount_per_unit)} 引きになります。
+    定期注文は 1 個あたり #{number_to_currency(Subscription::DISCOUNT_PER_UNIT)} 引きになります。
   .d-flex.flex-wrap.gap-2
     = f.button :submit, submit_label, class: 'btn-primary', data: { turbo_submits_with: '保存中…' }
     = link_to 'キャンセル', subscriptions_path, class: 'btn btn-outline-secondary'

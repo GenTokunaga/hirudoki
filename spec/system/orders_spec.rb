@@ -4,7 +4,7 @@ describe '手動注文', type: :system do
   end
 
   it '献立から注文すると、注文内容と合計金額が表示されること' do
-    allow(Rails.configuration.x.hirudoki).to receive(:tax_rate_percent).and_return(8)
+    stub_const('OrderPrice::TAX_RATE_PERCENT', 8)
     daily_menu = create(:daily_menu, bento: create(:bento, name: '鮭の塩焼き弁当', price: 650), served_on: Date.new(2026, 12, 2))
     create(:delivery_area, name: '渋谷区神南', postal_code: '1500041')
     sign_in create(:user)

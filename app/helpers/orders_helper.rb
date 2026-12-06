@@ -38,7 +38,7 @@ module OrdersHelper
     if !order.ordered?
       t('activerecord.errors.models.order.unchangeable_status', status: Order.human_enum_name(:status, order.status))
     elsif !order.daily_menu.before_deadline?(now)
-      t('activerecord.errors.models.order.change_deadline_passed', deadline: Rails.configuration.x.hirudoki.order_deadline_time)
+      t('activerecord.errors.models.order.change_deadline_passed', deadline: DailyMenu::ORDER_DEADLINE_TIME)
     end
   end
 

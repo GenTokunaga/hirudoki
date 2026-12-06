@@ -1,5 +1,7 @@
 class DailyMenu < ApplicationRecord
   MONTH_FORMAT = /\A(\d{4})-(0[1-9]|1[0-2])\z/
+  ORDER_DEADLINE_TIME = '10:00'.freeze
+  ORDERABLE_DAYS_AHEAD = 14
 
   belongs_to :bento
   has_many :orders, dependent: :restrict_with_error
@@ -21,11 +23,11 @@ class DailyMenu < ApplicationRecord
   end
 
   def self.order_deadline_on(served_on)
-    Time.zone.parse("#{served_on} #{Rails.configuration.x.hirudoki.order_deadline_time}")
+    Time.zone.parse("#{served_on} #{ORDER_DEADLINE_TIME}")
   end
 
   def self.within_orderable_days?(served_on, today)
-    served_on <= today + Rails.configuration.x.hirudoki.orderable_days_ahead
+    served_on <= today + ORDERABLE_DAYS_AHEAD
   end
 
   def ordered_quantity

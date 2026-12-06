@@ -1,6 +1,7 @@
 class Subscription < ApplicationRecord
   # NOTE: 曜日は Date#wday と同じ番号で持つ（1=月 〜 5=金）。生成時に対象日の wday とそのまま比較できるため
   WDAYS = (1..5)
+  DISCOUNT_PER_UNIT = 50
 
   enum :bento_type, Bento::BENTO_TYPES, validate: true
 
@@ -23,7 +24,7 @@ class Subscription < ApplicationRecord
   def build_order(daily_menu:)
     order = user.orders.build(daily_menu:, subscription: self, quantity:, delivery_area:, delivery_address:,
                               unit_price: daily_menu.bento.price,
-                              discount_per_unit: Rails.configuration.x.hirudoki.subscription_discount_per_unit)
+                              discount_per_unit: DISCOUNT_PER_UNIT)
     order.assign_total_price
     order
   end

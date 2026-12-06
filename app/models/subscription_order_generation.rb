@@ -102,9 +102,9 @@ class SubscriptionOrderGeneration
     if served_on < @now.to_date
       errors.add(:served_on, :past)
     elsif @now >= DailyMenu.order_deadline_on(served_on)
-      errors.add(:served_on, :deadline_passed, deadline: Rails.configuration.x.hirudoki.order_deadline_time)
+      errors.add(:served_on, :deadline_passed, deadline: DailyMenu::ORDER_DEADLINE_TIME)
     elsif !DailyMenu.within_orderable_days?(served_on, @now.to_date)
-      errors.add(:served_on, :too_far_ahead, days: Rails.configuration.x.hirudoki.orderable_days_ahead)
+      errors.add(:served_on, :too_far_ahead, days: DailyMenu::ORDERABLE_DAYS_AHEAD)
     end
   end
 end

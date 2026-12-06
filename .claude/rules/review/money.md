@@ -1,5 +1,5 @@
 ---
-paths: ["app/models/**/*.rb", "config/hirudoki.yml"]
+paths: ["app/models/**/*.rb"]
 ---
 # レビュー観点：金額計算
 
@@ -10,8 +10,8 @@ paths: ["app/models/**/*.rb", "config/hirudoki.yml"]
 - [ ] 小計 = (単価 − 割引額) × 個数。(単価 − 割引額) が 0 円未満なら 0 円として扱っている
 - [ ] 消費税 = 小計 × 税率で、1 円未満は切り捨てている（四捨五入・切り上げになっていない）
 - [ ] 合計金額 = 小計 + 消費税
-- [ ] 金額を `Float` で計算していない。税率はパーセントの整数（`config/hirudoki.yml` の `tax_rate_percent`）で持ち、整数の掛け算のあとに割り算する
-- [ ] 税率・割引額をコードに直接書いていない。`config/hirudoki.yml` から読む
+- [ ] 金額を `Float` で計算していない。税率はパーセントの整数（`OrderPrice::TAX_RATE_PERCENT`）で持ち、整数の掛け算のあとに割り算する
+- [ ] 税率・割引額を使う箇所に直接書いていない。`OrderPrice::TAX_RATE_PERCENT`・`Subscription::DISCOUNT_PER_UNIT` を参照する
 - [ ] 計算は 1 か所（モデルまたは料金計算のクラス）にまとめ、注文作成・個数変更・定期注文の生成で同じものを使っている
 
 ## 控えた値
