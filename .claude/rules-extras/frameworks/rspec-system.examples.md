@@ -3,17 +3,17 @@
 ### ファイル名に配置ディレクトリと重複するプレフィックスを付けない
 
 ```text
-# NG: ディレクトリ名 settings/task_templates を接頭辞で重複
+# NG: ディレクトリ名settings/task_templatesを接頭辞で重複
 spec/system/settings/task_templates/settings_task_templates_exports_spec.rb
 
 # OK: ディレクトリ構造で文脈が示されるため冗長な接頭辞は不要
 spec/system/settings/task_templates/task_templates_exports_spec.rb
 ```
 
-### describe はクラス名/名前空間でなくテスト対象機能の日本語テキスト
+### describeはクラス名/名前空間でなくテスト対象機能の日本語テキスト
 
 ```ruby
-# NG: クラス名・名前空間をそのまま describe にする
+# NG: クラス名・名前空間をそのままdescribeにする
 describe 'Settings::TaskTemplates::Exports', type: :system do
 end
 

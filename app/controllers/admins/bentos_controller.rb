@@ -2,7 +2,7 @@ class Admins::BentosController < Admins::ApplicationController
   before_action :set_bento, only: %i[edit update destroy]
 
   def index
-    @bentos = Bento.ordered.with_attached_image
+    @bentos = Bento.sorted.with_attached_image
   end
 
   def new

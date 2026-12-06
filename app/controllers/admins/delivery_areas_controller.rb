@@ -2,7 +2,7 @@ class Admins::DeliveryAreasController < Admins::ApplicationController
   before_action :set_delivery_area, only: %i[edit update destroy]
 
   def index
-    @delivery_areas = DeliveryArea.ordered
+    @delivery_areas = DeliveryArea.sorted
   end
 
   def new

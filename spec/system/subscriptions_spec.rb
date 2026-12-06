@@ -7,13 +7,13 @@ describe '定期注文の設定', type: :system do
 
     visit root_path
     within('header') { click_link '定期注文' }
-    expect(page).to have_content '曜日ごとに決まった種類のお弁当を配達！通常の注文より50円お得！'
+    expect(page).to have_content '曜日ごとに決まった種類のお弁当を配達します。通常の注文より、お弁当1個あたり50円引きになります。'
     expect(page).to have_content '登録されている定期注文はありません。'
     click_link '定期注文を登録'
 
     select '水曜日', from: '曜日'
     select 'ヘルシー', from: '弁当タイプ'
-    select '2 個', from: '個数'
+    select '2個', from: '個数'
     select '渋谷区神南（〒150-0041）', from: '配達エリア'
     fill_in '配達先住所', with: '東京都渋谷区神南1-1-1'
     click_button '登録する'
@@ -22,7 +22,7 @@ describe '定期注文の設定', type: :system do
     subscription = user.subscriptions.find_by!(wday: 3)
     within "[data-test-id='#{dom_id(subscription)}']" do
       expect(page).to have_content 'ヘルシー'
-      expect(page).to have_content '2 個'
+      expect(page).to have_content '2個'
       expect(page).to have_content '渋谷区神南'
       expect(page).to have_content '有効'
       click_link '水曜日'
@@ -50,7 +50,7 @@ describe '定期注文の設定', type: :system do
     expect(page).to have_select '曜日', options: %w[選択してください 月曜日 火曜日 水曜日 木曜日 金曜日]
   end
 
-  it '登録済みの曜日は 2 件目として登録できないこと' do
+  it '登録済みの曜日は2件目として登録できないこと' do
     user = create(:user)
     create(:subscription, user:, wday: 1)
     create(:delivery_area, name: '渋谷区神南', postal_code: '1500041')
@@ -59,7 +59,7 @@ describe '定期注文の設定', type: :system do
     visit new_subscription_path
     select '月曜日', from: '曜日'
     select '和食', from: '弁当タイプ'
-    select '1 個', from: '個数'
+    select '1個', from: '個数'
     select '渋谷区神南（〒150-0041）', from: '配達エリア'
     fill_in '配達先住所', with: '東京都渋谷区神南1-1-1'
     click_button '登録する'
@@ -77,11 +77,11 @@ describe '定期注文の設定', type: :system do
 
     visit edit_subscription_path(subscription)
     expect(page).to have_select '配達エリア', selected: '渋谷区神南（〒150-0041）※無効'
-    select '2 個', from: '個数'
+    select '2個', from: '個数'
     click_button '更新する'
 
     expect(page).to have_content '火曜日の定期注文を更新しました。'
-    within("[data-test-id='#{dom_id(subscription)}']") { expect(page).to have_content '2 個' }
+    within("[data-test-id='#{dom_id(subscription)}']") { expect(page).to have_content '2個' }
   end
 
   it '他の利用者の定期注文は編集できないこと' do

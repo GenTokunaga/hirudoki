@@ -84,8 +84,7 @@ test:
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
 #
-# Heroku では Heroku Postgres の DATABASE_URL が自動で設定され、Rails はそれを優先して接続する。
-# Heroku Postgres は 1 アプリ 1 DB なので、キャッシュ・ジョブ・ActionCable 用の DB は分けない。
+# NOTE: Heroku Postgresは1アプリ1 DBで、DBを追加すると費用がかかるため、キャッシュ・ジョブ・ActionCable用のDBは分けていない
 production:
   <<: *default
   url: <%= ENV["DATABASE_URL"] %>

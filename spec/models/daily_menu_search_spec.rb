@@ -1,7 +1,7 @@
 describe DailyMenuSearch do
   describe '#daily_menus' do
     context '提供日を指定しない場合' do
-      it '今日から 14 日先までの献立を返すこと' do
+      it '今日から14日先までの献立を返すこと' do
         bento = create(:bento)
         create(:daily_menu, bento:, served_on: Date.new(2026, 11, 30))
         today_menu = create(:daily_menu, bento:, served_on: Date.new(2026, 12, 1))
@@ -25,7 +25,7 @@ describe DailyMenuSearch do
         expect(daily_menus).to eq [target_menu]
       end
 
-      it '存在しない日付なら、指定しない場合と同じく今日から 14 日先までの献立を返すこと' do
+      it '存在しない日付なら、指定しない場合と同じく今日から14日先までの献立を返すこと' do
         today_menu = create(:daily_menu, served_on: Date.new(2026, 12, 1))
 
         daily_menus = DailyMenuSearch.new(served_on: '2026-02-30').daily_menus(today: Date.new(2026, 12, 1))

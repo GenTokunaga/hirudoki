@@ -1,4 +1,4 @@
 linters:
-  # NOTE: 既定の 80 文字だと Bootstrap のクラスを並べた行がすぐ超えるため、RuboCop（sgcop）の Layout/LineLength に合わせている
+  # NOTE: 既定の80文字だとBootstrapのクラスを並べた行がすぐ超えるため、RuboCop（sgcop）のLayout/LineLengthに合わせている
   LineLength:
     max: 160

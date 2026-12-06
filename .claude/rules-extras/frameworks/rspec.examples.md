@@ -1,6 +1,6 @@
 # RSpec Examples
 
-### 静的な DSL 構築
+### 静的なDSL構築
 
 ```ruby
 # NG: 動的にテストケースを生成
@@ -23,10 +23,10 @@ it "複数のアイテムを処理できること" do
 end
 ```
 
-### AAA 構造
+### AAA構造
 
 ```ruby
-# NG: before ブロックに Act ステップを含める
+# NG: beforeブロックにActステップを含める
 describe '#cancel' do
   before { reservation.cancel! }
 
@@ -35,7 +35,7 @@ describe '#cancel' do
   end
 end
 
-# OK: Arrange-Act-Assert を明確に分離し、期待値はベタ書き
+# OK: Arrange-Act-Assertを明確に分離し、期待値はベタ書き
 describe '#cancel' do
   it 'キャンセルするとキャンセル料が発生すること' do
     # Act

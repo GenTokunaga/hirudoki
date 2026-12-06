@@ -13,7 +13,7 @@ describe '献立一覧', type: :system do
 
     visit root_path
 
-    expect(page).to have_content '12/1(火) 〜 12/15(火) の献立'
+    expect(page).to have_content '12/1(火)〜12/15(火)の献立'
     expect(page).to have_css 'h2', text: '12/1(火)'
     expect(page).to have_css 'h2', text: '12/2(水)'
 
@@ -23,7 +23,7 @@ describe '献立一覧', type: :system do
       click_button '絞り込む'
     end
 
-    expect(page).to have_content '12/2(水) の献立'
+    expect(page).to have_content '12/2(水)の献立'
     within("[data-test-id='#{dom_id(target_menu)}']") do
       expect(page).to have_content '洋食'
       expect(page).to have_content 'ハンバーグ弁当'
@@ -39,7 +39,7 @@ describe '献立一覧', type: :system do
 
     visit root_path
 
-    expect(page).to have_css "[data-test-id='#{dom_id(daily_menu)}']", text: '残り 2 個'
+    expect(page).to have_css "[data-test-id='#{dom_id(daily_menu)}']", text: '残り2個'
     within("[data-test-id='#{dom_id(sold_out_menu)}']") do
       expect(page).to have_button '売り切れ', disabled: true
       expect(page).to have_content '売り切れ', count: 1

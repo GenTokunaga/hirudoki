@@ -1,5 +1,5 @@
 describe SubscriptionOrderGeneration do
-  # NOTE: 2026-12-02 は水曜日（wday 3）
+  # NOTE: 2026-12-02は水曜日（wday 3）
   let(:wednesday) { Date.new(2026, 12, 2) }
 
   def submit_generation(served_on:, now: Time.zone.local(2026, 12, 1, 12, 0))
@@ -9,17 +9,17 @@ describe SubscriptionOrderGeneration do
   end
 
   describe '対象日' do
-    it '当日の 9:59 なら生成できること' do
+    it '当日の9:59なら生成できること' do
       generation = described_class.new(served_on: wednesday)
 
       expect(generation.submit(now: Time.zone.local(2026, 12, 2, 9, 59))).to be true
     end
 
-    it '当日の 10:00 ちょうどには生成できないこと' do
+    it '当日の10:00ちょうどには生成できないこと' do
       generation = described_class.new(served_on: wednesday)
 
       expect(generation.submit(now: Time.zone.local(2026, 12, 2, 10, 0))).to be false
-      expect(generation.errors[:served_on]).to include 'が当日の場合、生成できるのは 10:00 までです'
+      expect(generation.errors[:served_on]).to include 'が当日の場合、生成できるのは10:00までです'
     end
 
     it '過去の日付には生成できないこと' do
@@ -29,13 +29,13 @@ describe SubscriptionOrderGeneration do
       expect(generation.errors[:served_on]).to include 'に過去の日付は指定できません'
     end
 
-    it '14 日先なら生成でき、15 日先は生成できないこと' do
+    it '14日先なら生成でき、15日先は生成できないこと' do
       now = Time.zone.local(2026, 12, 1, 12, 0)
 
       expect(described_class.new(served_on: Date.new(2026, 12, 15)).submit(now:)).to be true
       generation = described_class.new(served_on: Date.new(2026, 12, 16))
       expect(generation.submit(now:)).to be false
-      expect(generation.errors[:served_on]).to include 'は 14 日先までにしてください'
+      expect(generation.errors[:served_on]).to include 'は14日先までにしてください'
     end
 
     it '土曜は献立があっても何も生成せず、土日として扱うこと' do
@@ -52,7 +52,7 @@ describe SubscriptionOrderGeneration do
   end
 
   describe '注文の生成' do
-    it '曜日が一致する有効な設定から、同じタイプの献立で 50 円引きの注文を作ること' do
+    it '曜日が一致する有効な設定から、同じタイプの献立で50円引きの注文を作ること' do
       daily_menu = create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :healthy, price: 700))
       create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :japanese))
       subscription = create(:subscription, wday: 3, bento_type: :healthy, quantity: 2, delivery_address: '東京都渋谷区神南1-1-1')
@@ -135,7 +135,7 @@ describe SubscriptionOrderGeneration do
       expect(skip_reasons(generation)).to eq [[subscription, :inactive_delivery_area]]
     end
 
-    it '手動の注文と合わせて 1 日 3 個を超えるなら「1 日の上限を超える」でスキップすること' do
+    it '手動の注文と合わせて1日3個を超えるなら「1日の上限を超える」でスキップすること' do
       create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :healthy))
       user = create(:user)
       create(:order, user:, daily_menu: create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :japanese)), quantity: 2)
@@ -146,7 +146,7 @@ describe SubscriptionOrderGeneration do
       expect(skip_reasons(generation)).to eq [[subscription, :exceeds_daily_limit]]
     end
 
-    it '手動の注文と合わせてちょうど 3 個なら生成すること' do
+    it '手動の注文と合わせてちょうど3個なら生成すること' do
       create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :healthy))
       user = create(:user)
       create(:order, user:, daily_menu: create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :japanese)), quantity: 1)
@@ -157,7 +157,7 @@ describe SubscriptionOrderGeneration do
       expect(generation.generated_orders.size).to eq 1
     end
 
-    it 'キャンセル済みの手動の注文は 1 日の個数に数えないこと' do
+    it 'キャンセル済みの手動の注文は1日の個数に数えないこと' do
       create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :healthy))
       user = create(:user)
       create(:order, :canceled, user:, daily_menu: create(:daily_menu, served_on: wednesday, bento: create(:bento, bento_type: :japanese)), quantity: 3)

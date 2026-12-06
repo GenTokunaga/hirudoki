@@ -1,7 +1,7 @@
 @import 'bootstrap/scss/bootstrap';
 @import 'bootstrap-icons/font/bootstrap-icons';
 
-// NOTE: ラジオボタン・チェックボックスの一覧では、simple_form が見出しを label ではなく legend で出すため、両方に付けている
+// NOTE: ラジオボタン・チェックボックスの一覧では、simple_formが見出しをlabelではなくlegendで出すため、両方に付けている
 label.required::after,
 fieldset.required > legend::after {
   content: '必須';
@@ -19,10 +19,10 @@ fieldset.required > legend::after {
   --bs-nav-link-padding-y: 0;
 }
 
-// NOTE: 項目の幅を文字の長さに任せると、ラベルの文字数（2〜5 文字）でアイコンの間隔がばらつくため、
-//       どの項目も同じ幅にしてアイコンを等間隔に並べている。幅と文字の大きさは、いちばん長い 5 文字のラベルが収まり、
-//       利用者の画面の項目が 320px 幅の端末でも 1 行に収まるように決めている。
-//       Bootstrap のブレークポイントは 576px からしかないため、360px の区切りを足している
+// NOTE: 項目の幅を文字の長さに任せると、ラベルの文字数（2〜5文字）でアイコンの間隔がばらつくため、
+//       どの項目も同じ幅にしてアイコンを等間隔に並べている。幅と文字の大きさは、いちばん長い5文字のラベルが収まり、
+//       利用者の画面の項目が320px幅の端末でも1行に収まるように決めている。
+//       Bootstrapのブレークポイントは576pxからしかないため、360pxの区切りを足している
 .header-nav-item {
   display: flex;
   flex-direction: column;
@@ -44,8 +44,8 @@ fieldset.required > legend::after {
   }
 }
 
-// NOTE: 管理画面はナビの項目が 8 つあり、ヘッダーに横並びにするとラベルの文字数で間隔がばらついて見えるため、
-//       右から出るメニューに縦 1 列でまとめている
+// NOTE: 管理画面はナビの項目が8つあり、ヘッダーに横並びにするとラベルの文字数で間隔がばらついて見えるため、
+//       右から出るメニューに縦1列でまとめている
 .admin-menu {
   --bs-offcanvas-width: 20rem;
 }
@@ -82,7 +82,7 @@ fieldset.required > legend::after {
   position: relative;
 }
 
-// NOTE: 吹き出しはヘッダーの下のページ本文に重なるため、下にあるリンクやボタンを押せるよう pointer-events を切っている
+// NOTE: 吹き出しはヘッダーの下のページ本文に重なるため、下にあるリンクやボタンを押せるようpointer-eventsを切っている
 .header-balloon {
   position: absolute;
   top: calc(100% + .5rem);
@@ -135,19 +135,19 @@ fieldset.required > legend::after {
   }
 }
 
-// NOTE: simple_format は HTML をエスケープしないため、入力された改行は CSS で表示している
+// NOTE: simple_formatはHTMLをエスケープしないため、入力された改行はCSSで表示している
 .text-multiline {
   white-space: pre-line;
 }
 
-// NOTE: simple_form はラジオボタン・チェックボックスの一覧で legend の直後に hidden の input を置くため、
-//       Bootstrap の `legend + * { clear: left }` が hidden の input に効き、最初の選択肢が legend の横に回り込む。
-//       その次の要素にも clear を効かせて、選択肢を legend の下にそろえている
+// NOTE: simple_formはラジオボタン・チェックボックスの一覧でlegendの直後にhiddenのinputを置くため、
+//       Bootstrapの`legend + * { clear: left }`がhiddenのinputに効き、最初の選択肢がlegendの横に回り込む。
+//       その次の要素にもclearを効かせて、選択肢をlegendの下にそろえている
 legend + input[type='hidden'] + * {
   clear: left;
 }
 
-// NOTE: 表の見出しの visually-hidden（position: absolute）は、位置の基準になる要素がないとページ全体を基準に置かれ、
+// NOTE: 表の見出しのvisually-hidden（position: absolute）は、位置の基準になる要素がないとページ全体を基準に置かれ、
 //       横スクロールする表の切り抜きを抜け出してスマホ幅でページを横にはみ出させるため、表の外枠を基準にしている
 .table-responsive {
   position: relative;

@@ -7,18 +7,18 @@ class DeliveryList
 
   def bentos_with_total_quantity
     Bento.joins(daily_menus: :orders).merge(target_orders)
-         .group(:id).order(:position, :id)
+         .group(:id).merge(Bento.sorted)
          .select('bentos.*', 'SUM(orders.quantity) AS total_quantity')
   end
 
   def orders
-    target_orders.joins(:delivery_area).merge(DeliveryArea.ordered).order(:id)
+    target_orders.joins(:delivery_area).merge(DeliveryArea.sorted).order(:id)
                  .preload(:user, :delivery_area, daily_menu: :bento)
   end
 
   private
 
   def target_orders
-    Order.not_canceled.joins(:daily_menu).where(daily_menus: { served_on: })
+    Order.not_canceled.served_in(served_on)
   end
 end

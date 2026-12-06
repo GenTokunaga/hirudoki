@@ -1,5 +1,5 @@
 describe '利用者の退会', type: :request do
-  it 'ログイン中に DELETE /users を送っても 404 が返り、利用者は削除されないこと' do
+  it 'ログイン中にDELETE /usersを送っても404が返り、利用者は削除されないこと' do
     user = create(:user)
     sign_in user
 

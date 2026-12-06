@@ -1,4 +1,4 @@
 RSpec.configure do |config|
-  # 締切（10:00）の境界値テストで travel_to を使うため
+  # NOTE: system spec では画面の操作に時刻を渡せない（コントローラーが Time.current を使う）ため、travel_to で現在時刻を固定している
   config.include ActiveSupport::Testing::TimeHelpers
 end

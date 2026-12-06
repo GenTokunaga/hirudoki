@@ -3,6 +3,10 @@ module BentosHelper
     Bento.bento_types.keys.map { [Bento.human_enum_name(:bento_type, it), it] }
   end
 
+  def bento_type_names
+    Bento.bento_types.keys.map { Bento.human_enum_name(:bento_type, it) }.join('／')
+  end
+
   def bento_thumbnail_tag(bento, size:)
     if bento_image_displayable?(bento)
       image_tag bento.image.variant(:thumb), alt: bento.name, width: size, height: size, class: 'rounded object-fit-cover'
@@ -11,24 +15,16 @@ module BentosHelper
     end
   end
 
+  def bento_image_hint
+    "#{Bento.image_format_label}（#{Bento.image_max_size_label}まで）。選び直すと差し替えます。"
+  end
+
   def bento_full_image_tag(bento, width:)
     if bento_image_displayable?(bento)
       image_tag bento.image.variant(:full), alt: bento.name, width:, class: 'rounded img-fluid'
     else
       bento_image_placeholder(width)
     end
-  end
-
-  def bento_sale_badge(bento)
-    if bento.on_sale?
-      tag.span '販売中', class: 'badge text-bg-success'
-    else
-      tag.span '非販売', class: 'badge text-bg-secondary'
-    end
-  end
-
-  def rating_stars(rating)
-    tag.span(('★' * rating) + ('☆' * (5 - rating)), class: 'text-warning', aria: { label: "5段階中#{rating}" })
   end
 
   def average_rating_label(bento)
@@ -44,7 +40,6 @@ module BentosHelper
 
   private
 
-  # NOTE: 検証エラーで再表示したフォームでは、保存されていない画像が添付されたままになり、variant の URL を作れない
   def bento_image_displayable?(bento)
     bento.image.attached? && bento.image.persisted?
   end

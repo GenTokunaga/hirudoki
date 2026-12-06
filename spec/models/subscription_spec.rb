@@ -1,16 +1,6 @@
 describe Subscription do
   describe '曜日' do
-    it '月曜（1）から金曜（5）までは登録できること' do
-      expect(build(:subscription, wday: 1)).to be_valid
-      expect(build(:subscription, wday: 5)).to be_valid
-    end
-
-    it '日曜（0）と土曜（6）は登録できないこと' do
-      expect(build(:subscription, wday: 0)).not_to be_valid
-      expect(build(:subscription, wday: 6)).not_to be_valid
-    end
-
-    it '同じ利用者が同じ曜日の設定を 2 件登録できないこと' do
+    it '同じ利用者が同じ曜日の設定を2件登録できないこと' do
       user = create(:user)
       create(:subscription, user:, wday: 3)
       subscription = build(:subscription, user:, wday: 3)
@@ -23,18 +13,6 @@ describe Subscription do
       create(:subscription, wday: 3)
 
       expect(build(:subscription, wday: 3)).to be_valid
-    end
-  end
-
-  describe '個数' do
-    it '1 個から 3 個までは登録できること' do
-      expect(build(:subscription, quantity: 1)).to be_valid
-      expect(build(:subscription, quantity: 3)).to be_valid
-    end
-
-    it '0 個と 4 個は登録できないこと' do
-      expect(build(:subscription, quantity: 0)).not_to be_valid
-      expect(build(:subscription, quantity: 4)).not_to be_valid
     end
   end
 

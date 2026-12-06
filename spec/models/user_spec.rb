@@ -1,4 +1,17 @@
 describe User do
+  describe '電話番号' do
+    it 'ハイフンなしの10桁・11桁と、ハイフン区切りの番号は登録できること' do
+      expect(build(:user, phone_number: '0312345678')).to be_valid
+      expect(build(:user, phone_number: '09012345678')).to be_valid
+      expect(build(:user, phone_number: '03-1234-5678')).to be_valid
+    end
+
+    it '桁数が足りない番号と、ハイフンの位置がおかしい番号は登録できないこと' do
+      expect(build(:user, phone_number: '031234567')).not_to be_valid
+      expect(build(:user, phone_number: '0312-345678-9')).not_to be_valid
+    end
+  end
+
   describe '#build_order' do
     it '配達エリアと住所の初期値を、ステータスを問わず作成日時が最も新しい注文から取ること' do
       user = create(:user)
@@ -22,7 +35,7 @@ describe User do
   end
 
   describe '#billing_amount_for' do
-    it '提供日がその月の 1 日〜末日の注文を合計し、前後の月の注文は含めないこと' do
+    it '提供日がその月の1日〜末日の注文を合計し、前後の月の注文は含めないこと' do
       user = create(:user)
       create(:order, user:, daily_menu: create(:daily_menu, served_on: Date.new(2026, 11, 30)), total_price: 5000)
       create(:order, user:, daily_menu: create(:daily_menu, served_on: Date.new(2026, 12, 1)), total_price: 702)
@@ -42,7 +55,7 @@ describe User do
       expect(user.billing_amount_for(Date.new(2026, 12, 1))).to eq 2106
     end
 
-    it '注文がない月は 0 円になること' do
+    it '注文がない月は0円になること' do
       user = create(:user)
 
       expect(user.billing_amount_for(Date.new(2026, 12, 1))).to eq 0

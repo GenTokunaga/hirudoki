@@ -12,7 +12,7 @@ class DailyMenuSearch
   end
 
   def daily_menus(today:)
-    menus = DailyMenu.on_sale.served_in(period(today:)).ordered.preload(:orders, bento: { image_attachment: :blob })
+    menus = DailyMenu.on_sale.served_in(period(today:)).sorted.preload(:orders, bento: { image_attachment: :blob })
     return menus unless Bento.bento_types.key?(bento_type)
 
     menus.where(bentos: { bento_type: })

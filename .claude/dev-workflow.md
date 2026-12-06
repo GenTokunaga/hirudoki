@@ -7,6 +7,6 @@ check_commands:
   - "bundle exec haml-lint"
 ---
 
-# Dev Workflow 設定
+# Dev Workflow設定
 
-`/dev-workflow --init` により生成。check_commands は Ruby の静的解析（rubocop（sgcop 設定を継承）/ haml-lint）
+`/dev-workflow --init`により生成。check_commandsはRubyの静的解析（rubocop（sgcop設定を継承）/ haml-lint）

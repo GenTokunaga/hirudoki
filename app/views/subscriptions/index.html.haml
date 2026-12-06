@@ -12,8 +12,8 @@
       %li.list-group-item{ data: { test_id: dom_id(subscription) } }
         .d-flex.justify-content-between.align-items-center.gap-2
           = link_to wday_name(subscription.wday), edit_subscription_path(subscription), class: 'fw-bold'
-          = subscription_status_badge(subscription)
+          = active_badge(subscription.active?)
         .d-flex.flex-wrap.column-gap-3.mt-1
-          %span= Subscription.human_enum_name(:bento_type, subscription.bento_type)
-          %span.text-nowrap #{subscription.quantity} 個
+          %span= Bento.human_enum_name(:bento_type, subscription.bento_type)
+          %span.text-nowrap #{subscription.quantity}個
           %span= subscription.delivery_area.name

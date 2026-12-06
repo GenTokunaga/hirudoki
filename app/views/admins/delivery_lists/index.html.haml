@@ -1,7 +1,7 @@
 - content_for :title, '製造・配達リスト'
 %h1.h4.mb-3 製造・配達リスト
 = render 'admins/shared/served_on_nav', served_on: @served_on
-%h2.h5.mb-3 #{I18n.l(@served_on, format: :with_wday)} 提供分
+%h2.h5.mb-3 #{I18n.l(@served_on, format: :with_wday)}提供分
 %p.small.text-body-secondary キャンセル済みの注文は含みません。
 %section.mb-4
   %h3.h6 製造リスト
@@ -20,7 +20,7 @@
             %tr{ data: { test_id: dom_id(bento) } }
               %td.text-nowrap= bento.name
               %td.text-nowrap= Bento.human_enum_name(:bento_type, bento.bento_type)
-              %td.text-end.text-nowrap{ data: { test_id: 'total-quantity' } } #{bento.total_quantity} 個
+              %td.text-end.text-nowrap{ data: { test_id: 'total-quantity' } } #{bento.total_quantity}個
 %section
   %h3.h6 配達リスト
   - if @orders.empty?
@@ -44,4 +44,4 @@
               %td.text-nowrap= order.user.name
               %td.text-nowrap= order.user.phone_number
               %td.text-nowrap= order.daily_menu.bento.name
-              %td.text-end.text-nowrap #{order.quantity} 個
+              %td.text-end.text-nowrap #{order.quantity}個

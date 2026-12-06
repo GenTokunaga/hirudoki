@@ -1,4 +1,3 @@
-# NOTE: 単価・割引単価は注文時点の値を控える。後から弁当の価格や税率が変わっても、既存の注文の金額を変えないため
 class CreateOrders < ActiveRecord::Migration[8.1]
   def change
     create_table :orders do |t|

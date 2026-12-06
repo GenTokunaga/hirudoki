@@ -1,15 +1,15 @@
 = simple_form_for subscription do |f|
   = f.error_notification
   = f.input :wday, collection: wday_options, include_blank: '選択してください', required: true,
-                   hint: '配達は平日（月〜金）のみです。1 つの曜日に登録できる設定は 1 件です。'
+                   hint: "#{weekdays_only_note}1つの曜日に登録できる設定は1件です。"
   = f.input :bento_type, collection: bento_type_options, include_blank: '選択してください',
                          hint: 'その曜日の献立から、このタイプの弁当が届きます。'
   = f.input :quantity, collection: quantity_options, include_blank: '選択してください', required: true
   = f.association :delivery_area, collection: subscription_delivery_area_options(subscription), include_blank: '選択してください', required: true
-  = f.input :delivery_address, input_html: { autocomplete: 'street-address', maxlength: 255 }
+  = f.input :delivery_address, input_html: { autocomplete: 'street-address' }
   = f.input :active, label: '有効にする', hint: '外すと、この曜日の定期注文は作られなくなります。'
   %p.small.text-body-secondary
-    定期注文は 1 個あたり #{number_to_currency(Subscription::DISCOUNT_PER_UNIT)} 引きになります。
+    定期注文は1個あたり#{number_to_currency(Subscription::DISCOUNT_PER_UNIT)}引きになります。
   .d-flex.flex-wrap.gap-2
     = f.button :submit, submit_label, class: 'btn-primary', data: { turbo_submits_with: '保存中…' }
     = link_to 'キャンセル', subscriptions_path, class: 'btn btn-outline-secondary'

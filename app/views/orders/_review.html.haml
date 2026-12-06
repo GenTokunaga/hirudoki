@@ -6,7 +6,7 @@
       - if order.review.comment.present?
         %p.text-multiline.mt-2.mb-0= order.review.comment
     - elsif order.reviewable?
-      %p.small.text-body-secondary 弁当の感想を 5 段階で教えてください。評価は弁当の詳細に表示されます。
+      %p.small.text-body-secondary 弁当の感想を5段階で教えてください。評価は弁当の詳細に表示されます。
       = link_to '評価を投稿する', new_order_review_path(order), class: 'btn btn-primary'
     - else
       %button.btn.btn-secondary.mb-2{ type: 'button', disabled: true } 評価を投稿する

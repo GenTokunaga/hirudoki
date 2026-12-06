@@ -7,6 +7,14 @@ module ApplicationHelper
     end
   end
 
+  def active_badge(active, active_label: '有効', inactive_label: '無効')
+    if active
+      tag.span active_label, class: 'badge text-bg-success'
+    else
+      tag.span inactive_label, class: 'badge text-bg-secondary'
+    end
+  end
+
   def nav_link_to(name, path, icon:, current: false)
     current ||= nav_current?(path)
     link_to path, class: ['nav-link', 'header-nav-item', { 'active' => current }],
@@ -27,19 +35,15 @@ module ApplicationHelper
     end
   end
 
-  # NOTE: simple_form の共通メッセージは「下記の項目を確認してください」なので、入力欄に紐づかない
-  #       base のエラー（締切後など）だけのときは出さない
+  # NOTE: simple_formのエラーを入力欄にエラーがある時だけ出すための判定。baseエラー(締切後注文など)のみの時は出さない
   def field_errors?(record)
     (record.errors.attribute_names - [:base]).any?
   end
 
-  # NOTE: 注文の詳細やアカウント情報の変更は、ネストを避けたり Devise の URL を使ったりしているため
-  #       URL がマイページの下にない（docs/decisions.md 参照）。画面上はマイページから開くので、ナビではマイページの中として現在地を表示している
   def mypage_section?
     controller_path.match?(%r{\A(mypages|orders|users/registrations)(/|\z)})
   end
 
-  # NOTE: 生成の実行結果は POST の URL（/new が付かない）で表示するため、パスの前方一致では現在地にならない
   def subscription_order_generation_section?
     controller_path == 'admins/subscription_order_generations'
   end

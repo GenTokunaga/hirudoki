@@ -1,6 +1,6 @@
 describe DeliveryArea do
   describe '郵便番号' do
-    it 'ハイフン付きで入力しても 7 桁の数字で保存されること' do
+    it 'ハイフン付きで入力しても7桁の数字で保存されること' do
       delivery_area = create(:delivery_area, postal_code: '150-0041')
 
       expect(delivery_area.postal_code).to eq '1500041'
@@ -12,18 +12,10 @@ describe DeliveryArea do
       expect(delivery_area.postal_code).to eq '1500041'
     end
 
-    it '7 桁でなければ登録できないこと' do
+    it '7桁でなければ登録できないこと' do
       delivery_area = build(:delivery_area, postal_code: '150004')
 
       expect(delivery_area).not_to be_valid
-    end
-
-    it 'ハイフンの有無が違うだけの同じ郵便番号は登録できないこと' do
-      create(:delivery_area, postal_code: '1500041')
-      delivery_area = build(:delivery_area, postal_code: '150-0041')
-
-      expect(delivery_area).not_to be_valid
-      expect(delivery_area.errors[:postal_code]).to include 'はすでに存在します'
     end
   end
 

@@ -1,14 +1,14 @@
-- content_for :title, "注文 ##{@order.id}"
+- content_for :title, "注文##{@order.id}"
 %nav{ aria: { label: 'パンくずリスト' } }
   %ol.breadcrumb
     %li.breadcrumb-item= link_to '注文', admins_orders_path(served_on: @order.daily_menu.served_on)
-    %li.breadcrumb-item.active{ aria: { current: 'page' } } 注文 ##{@order.id}
+    %li.breadcrumb-item.active{ aria: { current: 'page' } } 注文##{@order.id}
 .row.justify-content-center
   .col-md-10.col-lg-8
     .card.shadow-sm
       .card-body.p-4
         .d-flex.justify-content-between.align-items-center.mb-4
-          %h1.h4.mb-0 注文 ##{@order.id}
+          %h1.h4.mb-0 注文##{@order.id}
           %span{ data: { test_id: 'order-status' } }= order_status_badge(@order)
         %dl.row
           %dt.col-sm-4 提供日
@@ -16,7 +16,7 @@
           %dt.col-sm-4 弁当
           %dd.col-sm-8= @order.daily_menu.bento.name
           %dt.col-sm-4= Order.human_attribute_name(:quantity)
-          %dd.col-sm-8 #{@order.quantity} 個
+          %dd.col-sm-8 #{@order.quantity}個
           %dt.col-sm-4= Order.human_attribute_name(:user)
           %dd.col-sm-8= @order.user.name
           %dt.col-sm-4= User.human_attribute_name(:phone_number)

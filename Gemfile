@@ -10,14 +10,12 @@ gem 'image_processing'
 gem 'importmap-rails'
 gem 'jbuilder'
 gem 'kamal', require: false
-# NOTE: Rails の PostgreSQL アダプターは pg 1.x でないと起動時にエラーになるため、bundle update で 2.x に上がらないよう固定している
+# NOTE: RailsのPostgreSQLアダプターはpg 1.xでないと起動時にエラーになるため、bundle updateで2.xに上がらないよう固定
 gem 'pg', '~> 1.1'
 gem 'propshaft'
 gem 'puma'
 gem 'rails', '~> 8.1.4'
 gem 'rails-i18n'
-# NOTE: ruby-vips は require した時点で libvips を開こうとし、libvips のない環境ではアプリが起動しなくなる。
-#       Active Storage が画像を変換・解析するときに読み込むので、起動時には読み込まない
 gem 'ruby-vips', require: false
 gem 'simple_form'
 gem 'stimulus-rails'

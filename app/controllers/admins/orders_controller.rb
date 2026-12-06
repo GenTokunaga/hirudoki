@@ -3,7 +3,7 @@ class Admins::OrdersController < Admins::ApplicationController
 
   def index
     @served_on = served_on_param
-    @orders = Order.joins(:daily_menu).where(daily_menus: { served_on: @served_on })
+    @orders = Order.served_in(@served_on)
                    .preload(:user, :delivery_area, daily_menu: :bento).order(:id)
   end
 

@@ -24,7 +24,7 @@
             %td.text-nowrap= Bento.human_enum_name(:bento_type, bento.bento_type)
             %td.text-nowrap= bento.name
             %td.text-end.text-nowrap= number_to_currency(bento.price)
-            %td.text-nowrap= bento_sale_badge(bento)
+            %td.text-nowrap= active_badge(bento.on_sale?, active_label: '販売中', inactive_label: '非販売')
             %td.text-end.d-none.d-md-table-cell= bento.position
             %td.text-nowrap.text-end
               = link_to '編集', edit_admins_bento_path(bento), class: 'btn btn-sm btn-outline-secondary'
