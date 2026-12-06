@@ -163,6 +163,13 @@ GEM
     factory_bot_rails (6.5.1)
       factory_bot (~> 6.5)
       railties (>= 6.1.0)
+    ffi (1.17.4-aarch64-linux-gnu)
+    ffi (1.17.4-aarch64-linux-musl)
+    ffi (1.17.4-arm-linux-gnu)
+    ffi (1.17.4-arm-linux-musl)
+    ffi (1.17.4-arm64-darwin)
+    ffi (1.17.4-x86_64-linux-gnu)
+    ffi (1.17.4-x86_64-linux-musl)
     globalid (1.4.0)
       activesupport (>= 6.1)
     haml (7.5.2)
@@ -185,6 +192,7 @@ GEM
       sysexits (~> 1.1)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
+    image_processing (2.3.0)
     importmap-rails (2.2.3)
       actionpack (>= 6.0.0)
       activesupport (>= 6.0.0)
@@ -414,6 +422,9 @@ GEM
       rubocop (~> 1.89)
       rubocop-rspec (~> 3.5)
     ruby-progressbar (1.13.0)
+    ruby-vips (2.3.0)
+      ffi (~> 1.12)
+      logger
     rubyzip (3.7.0)
     securerandom (0.4.1)
     selenium-webdriver (4.54.0)
@@ -493,6 +504,7 @@ DEPENDENCIES
   factory_bot_rails
   haml-lint
   haml-rails
+  image_processing
   importmap-rails
   jbuilder
   kamal
@@ -503,6 +515,7 @@ DEPENDENCIES
   rails-i18n
   rspec-rails
   rubocop-rails-omakase
+  ruby-vips
   selenium-webdriver
   sgcop!
   simple_form
