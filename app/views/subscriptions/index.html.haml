@@ -3,7 +3,7 @@
   %h1.h4.mb-0 定期注文
   = link_to '定期注文を登録', new_subscription_path, class: 'btn btn-primary'
 %p.small.text-body-secondary
-  曜日ごとに弁当タイプと個数を登録しておくと、その曜日の注文が作られます。
+  = t('subscriptions.index.description', discount: number_to_currency(Subscription::DISCOUNT_PER_UNIT))
 - if @subscriptions.empty?
   %p.text-body-secondary 登録されている定期注文はありません。
 - else

@@ -51,7 +51,7 @@ describe 'マイページ', type: :system do
 
     within('header') do
       expect(page).to have_css "a[aria-current='page']", text: 'マイページ'
-      expect(page).to have_no_css "a[aria-current='page']", text: '献立注文'
+      expect(page).to have_no_css "a[aria-current='page']", exact_text: '注文'
     end
   end
 
