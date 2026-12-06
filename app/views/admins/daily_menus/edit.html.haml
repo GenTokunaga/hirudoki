@@ -5,3 +5,7 @@
       .card-body.p-4
         %h1.h4.mb-4 献立の編集
         = render 'form', daily_menu: @daily_menu, submit_label: '更新する'
+    .d-flex.justify-content-end.mt-3
+      = button_to '献立を削除', admins_daily_menu_path(@daily_menu),
+                  method: :delete, class: 'btn btn-sm btn-outline-danger',
+                  data: { turbo_confirm: "#{I18n.l(@daily_menu.served_on)} #{@daily_menu.bento.name}の献立を削除しますか？" }
