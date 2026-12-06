@@ -58,6 +58,36 @@ describe '共通レイアウト', type: :system do
     end
   end
 
+  describe '定期注文の吹き出し' do
+    it '利用者がトップページを開くと、ヘッダーの定期注文のそばに割引の吹き出しが表示されること' do
+      sign_in create(:user)
+
+      visit root_path
+
+      within 'header' do
+        expect(page).to have_css "[data-test-id='subscription-balloon']", text: '通常注文より50円お得！'
+      end
+    end
+
+    it 'トップページ以外では吹き出しが表示されないこと' do
+      sign_in create(:user)
+
+      visit subscriptions_path
+
+      expect(page).to have_css 'h1', text: '定期注文'
+      expect(page).to have_no_css "[data-test-id='subscription-balloon']"
+    end
+
+    it '管理画面では吹き出しが表示されないこと' do
+      sign_in create(:admin), scope: :admin
+
+      visit admins_orders_path
+
+      expect(page).to have_link '定期注文'
+      expect(page).to have_no_css "[data-test-id='subscription-balloon']"
+    end
+  end
+
   describe 'ナビゲーションの現在地表示' do
     it '表示中のページのリンクだけに aria-current="page" が付くこと' do
       visit new_user_session_path

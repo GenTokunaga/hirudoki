@@ -21,6 +21,11 @@ ja:
       # NOTE: 管理者は画面から登録できないため、Devise 標準の「アカウント登録してください」を案内しない文言に変えている
       admin:
         unauthenticated: 管理者としてログインしてください。
+  layouts:
+    header:
+      # TODO: 割引額は config/hirudoki.yml の subscription_discount_per_unit と同じ値を手で書いている。
+      #       hirudoki.yml を廃止する PR がマージされたら、割引額の定数から %{discount} で埋め込む
+      subscription_balloon: 通常注文より50円お得！
   date:
     formats:
       with_wday: '%-m/%-d(%a)'

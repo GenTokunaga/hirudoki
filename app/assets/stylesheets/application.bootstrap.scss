@@ -70,6 +70,54 @@ fieldset.required > legend::after {
   }
 }
 
+.header-nav-subscription {
+  position: relative;
+}
+
+// NOTE: 吹き出しはヘッダーの下のページ本文に重なるため、下にあるリンクやボタンを押せるよう pointer-events を切っている
+.header-balloon {
+  position: absolute;
+  top: calc(100% + .5rem);
+  left: 50%;
+  z-index: $zindex-dropdown;
+  padding: .25rem .5rem;
+  border-radius: $border-radius;
+  background-color: $primary;
+  color: $white;
+  font-size: .75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: header-balloon-fade-in .4s ease-out .3s both;
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    border: .5rem solid transparent;
+    border-top-width: 0;
+    border-bottom-color: $primary;
+    transform: translateX(-50%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes header-balloon-fade-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
 .header-nav-label {
   font-size: .6rem;
   white-space: nowrap;
