@@ -43,7 +43,7 @@ describe OrderPrice do
       expect(price.total).to eq 0
     end
 
-    it '税率を指定しなければ config/hirudoki.yml の税率（8%）で計算すること' do
+    it '税率を指定しなければ OrderPrice::TAX_RATE_PERCENT の税率（8%）で計算すること' do
       price = OrderPrice.new(unit_price: 1000, discount_per_unit: 0, quantity: 1)
 
       expect(price.tax).to eq 80

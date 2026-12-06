@@ -85,9 +85,9 @@ class Order < ApplicationRecord
     if !daily_menu.bento.on_sale?
       errors.add(:base, :bento_not_on_sale)
     elsif !daily_menu.before_deadline?(@operated_at)
-      errors.add(:base, :deadline_passed, deadline: Rails.configuration.x.hirudoki.order_deadline_time)
+      errors.add(:base, :deadline_passed, deadline: DailyMenu::ORDER_DEADLINE_TIME)
     elsif !daily_menu.within_orderable_days?(@operated_at.to_date)
-      errors.add(:base, :too_far_ahead, days: Rails.configuration.x.hirudoki.orderable_days_ahead)
+      errors.add(:base, :too_far_ahead, days: DailyMenu::ORDERABLE_DAYS_AHEAD)
     end
   end
 
@@ -96,7 +96,7 @@ class Order < ApplicationRecord
     if status_in_database != 'ordered'
       errors.add(:base, :unchangeable_status, status: Order.human_enum_name(:status, status_in_database))
     elsif !daily_menu.before_deadline?(@operated_at)
-      errors.add(:base, :change_deadline_passed, deadline: Rails.configuration.x.hirudoki.order_deadline_time)
+      errors.add(:base, :change_deadline_passed, deadline: DailyMenu::ORDER_DEADLINE_TIME)
     end
   end
 

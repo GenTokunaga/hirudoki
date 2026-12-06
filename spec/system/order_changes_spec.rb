@@ -4,7 +4,7 @@ describe '注文の個数変更とキャンセル', type: :system do
   end
 
   it '締切前の注文は、個数を変更してからキャンセルできること' do
-    allow(Rails.configuration.x.hirudoki).to receive(:tax_rate_percent).and_return(8)
+    stub_const('OrderPrice::TAX_RATE_PERCENT', 8)
     user = create(:user)
     order = create(:order, user:, daily_menu: create(:daily_menu, served_on: Date.new(2026, 12, 2)),
                            unit_price: 650, discount_per_unit: 0, quantity: 1, total_price: 702)
