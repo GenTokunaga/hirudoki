@@ -11,7 +11,7 @@ gem 'importmap-rails'
 gem 'jbuilder'
 gem 'kamal', require: false
 # NOTE: RailsのPostgreSQLアダプターはpg 1.xでないと起動時にエラーになるため、bundle updateで2.xに上がらないよう固定
-gem 'pg', '~> 1.1'
+gem 'pg', '~> 1.7'
 gem 'propshaft'
 gem 'puma'
 gem 'rails', '~> 8.1.4'
