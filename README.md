@@ -5,15 +5,9 @@
 
 ## 稼働環境
 
-- URL：https://hirudoki-gen-faf975970d1d.herokuapp.com/
-- テストアカウント
+Herokuでの公開は終了しました（2026-12-16）。動かすときは、[セットアップ](#セットアップ)の手順で手元に環境を作ってください。
 
-| 種別 | ログイン画面 | メールアドレス | パスワード |
-|---|---|---|---|
-| 管理者 | `/admins/sign_in` | admin@example.com | 提出時にお知らせします |
-| 利用者 | `/users/sign_in` | user@example.com | 提出時にお知らせします |
-
-本番のパスワードをコードやGitの履歴に残さないため、パスワードはREADMEに書いていません。シードは環境変数`SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` / `SEED_USER_EMAIL` / `SEED_USER_PASSWORD`からアカウントを作ります（本番で未設定ならエラー）。
+本番環境に載せるときは、パスワードをコードやGitの履歴に残さないため、シードのアカウントを環境変数`SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` / `SEED_USER_EMAIL` / `SEED_USER_PASSWORD`で渡します（未設定ならエラー）。
 
 ## 主な機能
 
